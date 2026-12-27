@@ -13,8 +13,9 @@ button:active{transform:scale(.95)}button:disabled{opacity:.4}
 button.hot{background:var(--pop);color:#fff}
 :focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 [hidden]{display:none!important}
-main{width:min(100% - 40px,340px);margin:auto;padding:18px 0 28px}
+main{width:min(100% - 32px,340px);margin:auto;padding:18px 0 28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.playing main{width:min(100% - 24px,460px,max(280px,100dvh - 390px))}.playing header{margin-bottom:10px}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -35,13 +36,13 @@ header{display:flex;gap:10px;align-items:center;margin-bottom:14px}
 header>svg{width:46px;height:46px;flex:none}header button,.pager button{width:44px;padding:0;flex:none}
 .ic{width:20px;height:20px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
-#time{font-variant-numeric:tabular-nums;color:var(--soft)}
-.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
-.bar b{flex:1;font-size:17px;font-weight:700}#lives{display:flex;gap:4px}#lives svg{width:28px;height:28px;fill:var(--pop);transition:opacity .3s,transform .3s}#lives .gone{fill:var(--soft);opacity:.3;transform:scale(.8)}.bar small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+#mid{flex:1;text-align:center;line-height:1.15}#mid b{display:block;font-size:24px;font-weight:700}#mid small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+#lives{display:flex;gap:8px;justify-content:center;width:max-content;margin:0 auto 10px;padding:6px 18px;border-radius:20px;background:var(--card)}#lives svg{width:24px;height:24px;fill:var(--pop);transition:opacity .3s,transform .3s}#lives .gone{fill:var(--soft);opacity:.3;transform:scale(.8)}
+#rules{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px;padding:0}#rules li{display:flex;align-items:center;gap:6px;margin:0;padding:7px;border-radius:14px;background:var(--card);font-size:13px;line-height:1.15}#rules svg{width:32px;height:32px;flex:none}
 
 </style>
 <main>
-<header><button id="back" aria-label="Home" hidden><svg class="ic" viewBox="0 0 20 20"><path d="M3 9.500L10 3l7 6.500V17h-5v-4H8v4H3Z"/></svg></button><svg id="logo" aria-hidden="true"><use href="#nap"/></svg><h1>Sloth Siesta</h1><span id="time">0:00</span><button id="gear" aria-label="Settings"><svg class="ic" viewBox="0 0 20 20"><path d="M2 6h8M15 6h3M2 14h3M10 14h8"/><circle cx="12.500" cy="6" r="2.500"/><circle cx="7.500" cy="14" r="2.500"/></svg></button></header>
+<header><button id="back" aria-label="Home" hidden><svg class="ic" viewBox="0 0 20 20"><path d="M3 9.500L10 3l7 6.500V17h-5v-4H8v4H3Z"/></svg></button><svg id="logo" aria-hidden="true"><use href="#nap"/></svg><h1 id="title">Sloth Siesta</h1><div id="mid" hidden><b id="name">Level 1</b><small><span id="count"></span> · <span id="time">0:00</span></small></div><button id="gear" aria-label="Settings"><svg class="ic" viewBox="0 0 20 20"><path d="M2 6h8M15 6h3M2 14h3M10 14h8"/><circle cx="12.500" cy="6" r="2.500"/><circle cx="7.500" cy="14" r="2.500"/></svg></button></header>
 
 <style>
 #daily{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border-radius:26px;background:var(--fur);color:#fff;text-align:left}
@@ -59,10 +60,15 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 <form id="jump"><label for="num">Jump to a level</label><input id="num" type="number" inputmode="numeric" min="1"  required><button>Go</button></form>
 </section>
 <section id="play" hidden>
-<div class="bar"><b><span id="name">Level 1</span><small id="count"></small></b><span id="lives" role="img"></span></div>
+<div id="lives" role="img"></div>
+<ul id="rules" aria-label="Rules">
+<li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 12q0-7 8-7h9q7 0 7 7v3q0 5-5 5h-3q-4 0-4 4 0 5-5 5-7 0-7-7z" fill="var(--t3)"/><use href="#nap" x="8" y="4" width="18" height="18"/></svg>One per colour</li>
+<li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3v28M3 17h28" stroke="var(--t4)" stroke-width="8" stroke-linecap="round"/><use href="#nap" x="7" y="7" width="20" height="20"/></svg>One per row and column</li>
+<li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="var(--pop)" stroke-width="2.500" stroke-dasharray="5 4"/><use href="#nap" x="7" y="7" width="20" height="20"/></svg>No touching</li>
+</ul>
 
 <style>
-#board{width:min(100%,max(280px,100dvh - 270px));margin:auto;display:grid;aspect-ratio:1;overflow:hidden;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#board{width:100%;display:grid;aspect-ratio:1;overflow:hidden;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none}
 .c{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 .5px var(--grid)}
 .c svg{width:86%;height:86%;pointer-events:none}.c .l{width:36%;height:36%;opacity:.75}
 .c .s{animation:pop .22s cubic-bezier(.3,1.6,.6,1)}.c.tip::after{content:"";position:absolute;inset:2px;border:3px solid var(--pop);border-radius:9px}
@@ -70,15 +76,18 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 .won .s{animation:snore 2.4s ease-in-out infinite}
 @keyframes pop{from{transform:scale(.5)}}@keyframes snore{50%{transform:scale(1.07,.95)}}
 #say{min-height:44px;margin:10px 0;text-align:center;display:grid;place-items:center;font-size:15px;line-height:1.3;color:var(--soft)}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{padding:0 4px}
-#hint{background:var(--ink);color:var(--bg)}#hint.hot{background:var(--pop);color:#fff}
+.keys{display:flex;justify-content:space-evenly}.keys button{position:relative;background:none;padding:0;width:84px;font-size:14px;border-radius:20px}.keys i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;background:var(--card)}.keys .ic{width:28px;height:28px}
+#hb{position:absolute;top:-3px;right:5px;min-width:26px;padding:0 7px;border-radius:13px;background:var(--pop);color:#fff;font-size:14px;line-height:26px}
+#hint.hot{background:none;color:var(--ink)}#hint.hot i{background:var(--pop);color:#fff}
 #themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#themes[hidden]{display:none}#themes button{padding:10px;border-radius:16px;text-align:left}#themes [aria-pressed=true]{outline:3px solid var(--pop)}#themes i{display:flex;height:22px;border-radius:7px;overflow:hidden;margin-bottom:6px}#themes i span{flex:1}
 #help{margin:0;padding-left:20px;font-size:15px;color:var(--soft)}li{margin:4px 0}
 #set{width:min(350px,100% - 24px);max-height:calc(100dvh - 32px);border:0;border-radius:28px;padding:18px;background:var(--bg);color:var(--ink)}#set::backdrop{background:#150b18a6}#set h2{margin:0 0 10px}#set h2+ul{margin-top:0}#themes{margin-bottom:20px}#ok,#reset{width:100%;margin-top:14px}#reset{background:none;color:var(--soft);margin-top:4px}
+@media(min-height:800px){.playing header{margin-bottom:18px}#lives{margin-bottom:18px}#rules{margin-bottom:20px}.keys{margin-top:20px}}
+@media(max-width:374px),(max-height:699px){#rules svg{display:none}#rules li{justify-content:center;text-align:center;padding:5px}.playing main{padding-block:10px;width:min(100% - 24px,460px,max(270px,100dvh - 326px))}.playing header{margin-bottom:6px}#lives{margin-bottom:6px;padding-block:3px}#rules{margin-bottom:8px}#say{min-height:34px;margin-block:4px}}
 </style>
 <div id="board" role="group" aria-label="Puzzle board"></div>
 <div id="say" aria-live="polite"></div>
-<div class="keys"><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button></div>
+<div class="keys"><button id="undo"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5.500 5.500 0 010 11h-3"/></svg></i>Undo</button><button id="clear"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/></svg></i>Clear</button><button id="hint"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 17a7 7 0 116 0v2H9zM10 22h4"/></svg></i><span id="hl">Hint</span><b id="hb"></b></button></div>
 </section>
 <dialog id="set" aria-label="Settings"><h2>Theme</h2><div id="themes"></div><h2>How to play</h2>
 <ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
@@ -190,10 +199,10 @@ function draw(){const {n,g}=P,z=sloths();
   if(!S.over&&z.length===n){S.over=true;const old=S.done[S.id];S.done[S.id]=Math.min(old??1e9,S.secs);tip=null;S.top=reached();won=!isDay()&&old===undefined&&solved()%EVERY===0;if(won)S.hints++;popT=setTimeout(cheer,100,old);save()}
   board.classList.toggle('won',S.over);
   $('name').textContent=isDay()?'Today’s puzzle':'Level '+S.id;$('count').textContent=`${z.length} of ${n} placed`;$('time').textContent=clock(S.secs);
-  $('say').textContent=S.over?`Everyone’s asleep! Solved in ${clock(S.secs)}.`:tip?tip.text:note?note:'One sloth per tree, row and column. No touching.';
+  $('say').textContent=S.over?`Everyone’s asleep! Solved in ${clock(S.secs)}.`:tip?tip.text:note?note:'Tap for a leaf, double-tap for a sloth.';
   $('undo').disabled=!hist.length||S.over||bad!==null;$('clear').disabled=$('hint').disabled=bad!==null;
   $('lives').setAttribute('aria-label',`${S.lives} of ${LIVES} lives left`);$('lives').innerHTML=[1,2,3].map(k=>`<svg class="${k>S.lives?'gone':''}"><use href="#moon"/></svg>`).join('');
-  $('hint').textContent=S.over?'Next':tip?'Do it':`Hint · ${S.hints}`;$('hint').classList.toggle('hot',S.over||!!tip)}
+  $('hl').textContent=S.over?'Next':tip?'Do it':'Hint';$('hb').textContent=S.hints;$('hb').hidden=S.over||!!tip;$('hint').setAttribute('aria-label',S.over?'Next level':tip?'Do it':`Hint, ${S.hints} left`);$('hint').classList.toggle('hot',S.over||!!tip)}
 const set=(i,v)=>{S.cells=S.cells.slice(0,i)+v+S.cells.slice(i+1)};
 const mark=()=>{hist.push(S.cells);if(hist.length>300)hist.shift();tip=null;note=''};
 // One tap lays or lifts a leaf; a second quick tap on the same square places a sloth. A wrong sloth costs a life.
@@ -237,7 +246,7 @@ function home(){const d='d'+today(),n=resume(),from=page*30+1;
   $('range').textContent=from===to?'Level '+to:`Levels ${from}–${to}`;$('pp').disabled=!page;$('pn').disabled=to>=S.top;
   $('pp').hidden=$('pn').hidden=$('jump').hidden=S.top<=30;$('num').max=S.top;$('num').placeholder='1–'+S.top;
   $('levels').innerHTML=[...Array(to-from+1).keys()].map(i=>{const l=from+i,ok=S.done[l]!==undefined;return `<button data-l="${l}" class="${ok?'done':''}" ${l===n?'aria-current="true"':''} aria-label="Level ${l}${ok?', solved':''}">${l}</button>`}).join('')}
-function view(){const p=inPlay();$('play').hidden=!p;$('home').hidden=p;$('back').hidden=!p;$('logo').style.display=p?'none':'';$('time').hidden=!p;
+function view(){const p=inPlay();$('play').hidden=!p;$('home').hidden=p;$('back').hidden=!p;$('logo').style.display=p?'none':'';$('title').hidden=p;$('mid').hidden=!p;document.body.classList.toggle('playing',p);
   if(!p){if($('lost').open)$('lost').close();if(S.lives<1)load(S.id);clearTimeout(popT);if($('win').open)$('win').close();save();page=(resume()-1)/30|0;home()}scrollTo(0,0)}
 const goHome=()=>{location.hash='home'};
 const open=id=>{if(String(id)!==S.id)load(id);location.hash='play';view()};

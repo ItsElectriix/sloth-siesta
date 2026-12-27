@@ -1,7 +1,7 @@
 {
   "code": 3,
-  "game": 1,
-  "loud": 1,
-  "name": "1.2",
-  "notes": "The app can now update itself."
+  "game": 2,
+  "loud": 2,
+  "name": "1.3",
+  "notes": "New puzzle screen: a bigger board, your lives and the rules at the top, and round buttons with your hint count."
 }
