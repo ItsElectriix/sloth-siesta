@@ -1,0 +1,37 @@
+<!-- Added to the game by build.py, for the Android app only: updates, and phone bars that match the theme. -->
+<style>
+#news{width:100%;margin-bottom:12px;background:var(--card);border:2px solid var(--pop)}
+#ver{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;font-size:15px}#ver small{display:block;font-size:14px;color:var(--soft)}#uc{flex:none}
+#upd{width:min(310px,100% - 40px);border:0;border-radius:28px;padding:24px 20px 12px;background:var(--card);color:var(--ink);text-align:center}
+#upd::backdrop{background:#150b18a6}#upd h2{font-size:25px}#upd p{margin:10px 0 0;color:var(--soft)}#upd button{width:100%;margin-top:16px;min-height:50px}#upd #ul{background:none;color:var(--soft);margin-top:4px;min-height:44px}
+</style>
+<dialog id="upd" aria-labelledby="ut"><h2 id="ut">Update needed</h2><p id="uv"></p><p id="un"></p><button id="uy" class="hot">Update now</button><button id="ul">Later</button></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),VER='@VERSION@',D=window.Droid;
+$('home').insertAdjacentHTML('afterbegin','<button id="news" hidden>Update needed: tap to get it</button>');
+$('ok').insertAdjacentHTML('beforebegin',`<div id="ver"><span>Version ${VER}<small id="us" role="status"></small></span><button id="uc">Check for updates</button></div>`);
+let whole=false,asked=false;
+const us=t=>{$('us').textContent=t};
+const pop=()=>{$('set').close();if(!$('upd').open)$('upd').showModal()};
+// Never cover a puzzle by surprise: the popup shows by itself on the home page only.
+const quietly=()=>location.hash!=='#play'&&!document.querySelector('dialog[open]');
+window.appNews=(state,name,notes,app)=>{
+  if(state==='ready'){whole=app;us(`Version ${name} is ready`);$('news').hidden=false;$('uy').disabled=false;$('uy').textContent=app?'Download the new app':'Update now';
+    $('uv').textContent=`Sloth Siesta ${name} is ready. `+(app?'Install it over this one and your levels will be kept.':'Your levels will be kept.');$('un').textContent=notes;if(asked||quietly())pop()}
+  if(state==='quiet')us('A small fix is ready. It starts next time you open the game.');
+  if(state==='none')us('You’re up to date.');
+  if(state==='offline'&&asked)us('Couldn’t check. Look at your internet and try again.');
+  if(state==='failed'){$('uy').disabled=false;$('uy').textContent='Try again';$('un').textContent='The update didn’t download. Check your internet and try again.'}
+  asked=false};
+$('news').onclick=pop;$('ul').onclick=()=>$('upd').close();
+$('uc').onclick=()=>{asked=true;us('Checking…');D?.check()};
+$('uy').onclick=()=>{if(whole){D?.getApp();$('upd').close();return}$('uy').disabled=true;$('uy').textContent='Updating…';D?.update()};
+const bars=()=>{const c=getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);D?.bar(255<<24|c[0]<<16|c[1]<<8|c[2],c[0]+c[1]+c[2]>380)};
+new MutationObserver(bars).observe(document.documentElement,{attributes:true,attributeFilter:['style']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',bars);
+bars();
+if($('levels').children.length||location.hash==='#play')D?.ok();
+D?.check();
+}
+</script>

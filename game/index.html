@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sloth Siesta</title>
+<meta name="claude:search" content="A sloth logic puzzle game. Place one sleeping sloth in every tree, row and column of a coloured grid, with no two touching, and three lives per puzzle. A home page holds the daily puzzle, the levels unlocked so far, from 5x5 to 9x9 grids, and settings, hints that explain themselves, undo and a timer. Similar genre: Queens, Star Battle, cat sudoku. Compact, modern look in that fits one phone screen, with six colour themes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e6f1,#1d1220);--ink:light-dark(#341c38,#f8ebf6);--soft:light-dark(#755c78,#bfa6c1);--pop:#d42a63;--card:light-dark(#fff,#35233a);--fur:#6b3f63;--fur2:#4b2946;--lf:#0f5a41;--grid:#ffffff8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip}
+button{font:500 16px Outfit,system-ui,sans-serif;min-height:44px;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer;transition:transform .12s,background .15s}
+button:active{transform:scale(.95)}button:disabled{opacity:.4}
+button.hot{background:var(--pop);color:#fff}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+[hidden]{display:none!important}
+main{width:min(100% - 40px,340px);margin:auto;padding:18px 0 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="body"><path d="M12 62Q8 26 50 24Q92 26 88 62Q88 92 50 92Q12 92 12 62Z" fill="var(--fur)" stroke="#fff6e0" stroke-width="4"/>
+<path d="M20 74q10 12 26 6M80 74q-10 12-26 6" stroke="var(--fur2)" stroke-width="13" stroke-linecap="round" fill="none"/>
+<path d="M40 77v8M46 77v8M54 77v8M60 77v8" stroke="#ffe9c4" stroke-width="3.4" stroke-linecap="round"/>
+<ellipse cx="50" cy="51" rx="30" ry="21" fill="#ffd9c2"/>
+<path d="M22 53q8-13 21-6q1 10-9 11q-8 1-12-5ZM78 53q-8-13-21-6q-1 10 9 11q8 1 12-5Z" fill="#a8607f"/>
+<path d="M50 25Q42 6 24 9Q28 26 50 25Q56 10 72 12Q70 27 50 25" fill="#3fae5a" stroke="#fff6e0" stroke-width="2.5"/></g>
+<symbol id="nap" viewBox="0 0 100 100"><use href="#body"/><path d="M29 51q6 5 11 0M60 51q6 5 11 0" stroke="#3a1c35" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="55" rx="5" ry="3.6" fill="#3a1c35"/><path d="M44 63q6 5 12 0" stroke="#3a1c35" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="up" viewBox="0 0 100 100"><use href="#body"/><circle cx="35" cy="51" r="6.5" fill="#fff"/><circle cx="65" cy="51" r="6.5" fill="#fff"/><circle cx="36" cy="51" r="3" fill="#3a1c35"/><circle cx="64" cy="51" r="3" fill="#3a1c35"/><path d="M27 40l13 4M73 40l-13 4" stroke="#3a1c35" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="50" cy="56" rx="5" ry="3.6" fill="#3a1c35"/><path d="M44 67q6-5 12 0" stroke="#3a1c35" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="moon" viewBox="0 0 28 28"><path d="M17 3A11.500 11.500 0 1 0 25 18.500A10 10 0 0 1 17 3Z"/></symbol>
+<symbol id="lf" viewBox="0 0 40 40"><path d="M7 33Q5 9 33 7Q35 33 7 33Z" fill="var(--lf)"/><path d="M7 33L25 15" stroke="#fff6d9" stroke-width="2.4"/></symbol>
+</defs></svg>
+
+<style>
+header{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+header>svg{width:46px;height:46px;flex:none}header button,.pager button{width:44px;padding:0;flex:none}
+.ic{width:20px;height:20px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
+#time{font-variant-numeric:tabular-nums;color:var(--soft)}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.bar b{flex:1;font-size:17px;font-weight:700}#lives{display:flex;gap:4px}#lives svg{width:28px;height:28px;fill:var(--pop);transition:opacity .3s,transform .3s}#lives .gone{fill:var(--soft);opacity:.3;transform:scale(.8)}.bar small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+
+</style>
+<main>
+<header><button id="back" aria-label="Home" hidden><svg class="ic" viewBox="0 0 20 20"><path d="M3 9.500L10 3l7 6.500V17h-5v-4H8v4H3Z"/></svg></button><svg id="logo" aria-hidden="true"><use href="#nap"/></svg><h1>Sloth Siesta</h1><span id="time">0:00</span><button id="gear" aria-label="Settings"><svg class="ic" viewBox="0 0 20 20"><path d="M2 6h8M15 6h3M2 14h3M10 14h8"/><circle cx="12.500" cy="6" r="2.500"/><circle cx="7.500" cy="14" r="2.500"/></svg></button></header>
+
+<style>
+#daily{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border-radius:26px;background:var(--fur);color:#fff;text-align:left}
+#daily svg{width:92px;height:92px;flex:none}#daily b{display:block;font-size:23px;line-height:1.1;font-weight:700}#daily small{display:block;font-size:15px;margin-top:5px}
+#go{width:100%;min-height:54px;border-radius:27px;font-size:18px;margin:12px 0 22px}
+.pager{display:flex;align-items:center;gap:8px}h2{margin:0;flex:1;font:700 19px/1.1 Outfit,system-ui,sans-serif}
+#levels{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0}#levels button{padding:0;border-radius:14px}#levels .done{background:var(--fur);color:#fff}#levels [aria-current]{outline:3px solid var(--pop)}
+#jump{display:flex;gap:8px;align-items:center}#jump label{flex:1}#jump input{width:92px;height:44px;border:0;border-radius:22px;background:var(--card);color:var(--ink);font:500 16px Outfit,system-ui,sans-serif;text-align:center}
+</style>
+<section id="home">
+<button id="daily"><svg aria-hidden="true"><use href="#nap"/></svg><span><b>Today’s puzzle</b><small id="date"></small><small id="dstat"></small></span></button>
+<button id="go" class="hot">Play level 1</button>
+<div class="pager"><h2 id="range">Levels 1–30</h2><button id="pp" aria-label="Lower levels"><svg class="ic" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button><button id="pn" aria-label="Higher levels"><svg class="ic" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div>
+<div id="levels"></div>
+<form id="jump"><label for="num">Jump to a level</label><input id="num" type="number" inputmode="numeric" min="1"  required><button>Go</button></form>
+</section>
+<section id="play" hidden>
+<div class="bar"><b><span id="name">Level 1</span><small id="count"></small></b><span id="lives" role="img"></span></div>
+
+<style>
+#board{width:min(100%,max(280px,100dvh - 270px));margin:auto;display:grid;aspect-ratio:1;overflow:hidden;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+.c{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 .5px var(--grid)}
+.c svg{width:86%;height:86%;pointer-events:none}.c .l{width:36%;height:36%;opacity:.75}
+.c .s{animation:pop .22s cubic-bezier(.3,1.6,.6,1)}.c.tip::after{content:"";position:absolute;inset:2px;border:3px solid var(--pop);border-radius:9px}
+.c.bad{box-shadow:inset 0 0 0 3px var(--pop)}.c.bad .s{animation:shake .3s 2}@keyframes shake{25%{transform:translateX(-9%) rotate(-7deg)}75%{transform:translateX(9%) rotate(7deg)}}
+.won .s{animation:snore 2.4s ease-in-out infinite}
+@keyframes pop{from{transform:scale(.5)}}@keyframes snore{50%{transform:scale(1.07,.95)}}
+#say{min-height:44px;margin:10px 0;text-align:center;display:grid;place-items:center;font-size:15px;line-height:1.3;color:var(--soft)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{padding:0 4px}
+#hint{background:var(--ink);color:var(--bg)}#hint.hot{background:var(--pop);color:#fff}
+#themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#themes[hidden]{display:none}#themes button{padding:10px;border-radius:16px;text-align:left}#themes [aria-pressed=true]{outline:3px solid var(--pop)}#themes i{display:flex;height:22px;border-radius:7px;overflow:hidden;margin-bottom:6px}#themes i span{flex:1}
+#help{margin:0;padding-left:20px;font-size:15px;color:var(--soft)}li{margin:4px 0}
+#set{width:min(350px,100% - 24px);max-height:calc(100dvh - 32px);border:0;border-radius:28px;padding:18px;background:var(--bg);color:var(--ink)}#set::backdrop{background:#150b18a6}#set h2{margin:0 0 10px}#set h2+ul{margin-top:0}#themes{margin-bottom:20px}#ok,#reset{width:100%;margin-top:14px}#reset{background:none;color:var(--soft);margin-top:4px}
+</style>
+<div id="board" role="group" aria-label="Puzzle board"></div>
+<div id="say" aria-live="polite"></div>
+<div class="keys"><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button></div>
+</section>
+<dialog id="set" aria-label="Settings"><h2>Theme</h2><div id="themes"></div><h2>How to play</h2>
+<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
+</main>
+
+<style>
+#win{width:min(300px,100% - 40px);border:0;border-radius:28px;padding:26px 22px 14px;background:var(--card);color:var(--ink);text-align:center;overflow:hidden}
+#win[open]{animation:rise .2s cubic-bezier(.3,1.4,.5,1)}#win::backdrop{background:#150b18a6}
+@keyframes rise{from{transform:translateY(40px) scale(.9);opacity:0}}
+#win>svg{width:112px;height:112px;animation:snore 2.4s ease-in-out infinite}
+#win h2{margin:6px 0 4px;font:700 28px/1.1 Outfit,system-ui,sans-serif}#win p{margin:0 0 18px;color:var(--soft)}
+#win button{width:100%}#win div+svg+h2~.row{display:flex}#win .row button{background:none;color:var(--soft);padding:0}#onward{min-height:50px}
+#fall i{position:absolute;top:-16px;width:10px;height:14px;border-radius:0 90% 0 90%;animation:fall 2.2s ease-in both;pointer-events:none}
+@keyframes fall{to{transform:translate(24px,440px) rotate(400deg)}}
+@media (prefers-reduced-motion:reduce){#fall{display:none}}
+</style>
+<style>
+#sure{width:min(320px,100% - 40px);border:0;border-radius:28px;padding:24px 20px;background:var(--card);color:var(--ink);text-align:center}
+#sure::backdrop{background:#150b18c4}#sure h2{font-size:25px}#sure p{margin:10px 0 0}#sure p+p{font-size:14px;color:var(--soft)}
+#sb{display:flex;flex-direction:column;gap:10px;margin-top:18px}#sb.flip{flex-direction:column-reverse}#sb button{min-height:50px;border-radius:25px}#sx{background:var(--bg)}
+</style>
+<dialog id="sure" role="alertdialog" aria-labelledby="sh" aria-describedby="sp"><h2 id="sh"></h2><p id="sp"></p><p id="sn"></p><div id="sb"><button id="sy" class="hot"></button><button id="sx">No, keep my levels</button></div></dialog>
+<style>
+#lost{width:min(300px,100% - 40px);border:0;border-radius:28px;padding:26px 22px 14px;background:var(--card);color:var(--ink);text-align:center}
+#lost[open]{animation:rise .2s}#lost::backdrop{background:#150b18a6}#lost svg{width:112px;height:112px}#lost h2{margin:6px 0 4px;font-size:28px}#lost p{margin:0 0 18px;color:var(--soft)}#lost button{width:100%}#retry{min-height:50px}#quit{background:none;color:var(--soft)}
+</style>
+<dialog id="lost" aria-labelledby="lh"><svg aria-hidden="true"><use href="#up"/></svg><h2 id="lh">Out of lives</h2><p>You woke the sloths! The board starts again with 3 lives.</p><button id="retry" class="hot">Try again</button><button id="quit">Home</button></dialog>
+<dialog id="win" aria-labelledby="cheer"><div id="fall" aria-hidden="true"></div><svg aria-hidden="true"><use href="#nap"/></svg><h2 id="cheer">Well done!</h2><p id="result"></p><button id="onward" class="hot">Next level</button><div class="row"><button id="stay">See board</button><button id="leave">Home</button></div></dialog>
+
+<script>
+/*ENGINE*/
+const rngOf=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const near=(i,n)=>{const r=i/n|0,c=i%n,o=[];if(r)o.push(i-n);if(r<n-1)o.push(i+n);if(c)o.push(i-1);if(c<n-1)o.push(i+1);return o};
+// Two squares clash when they share a row, column or tree, or touch.
+const clash=(a,b,n,g)=>{if(a===b)return false;const r=Math.abs((a/n|0)-(b/n|0)),c=Math.abs(a%n-b%n);return !r||!c||g[a]===g[b]||(r<2&&c<2)};
+const unitsOf=(n,g)=>{const u=[];for(let k=0;k<n;k++)u.push({t:'row',k,c:[]},{t:'col',k,c:[]},{t:'tree',k,c:[]});
+  for(let i=0;i<n*n;i++){u[(i/n|0)*3].c.push(i);u[i%n*3+1].c.push(i);u[g[i]*3+2].c.push(i)}return u};
+function solve(g,n,max){const out=[],p=[];(function go(r,cols,trees){if(out.length>=max)return;if(r===n){out.push(p.slice());return}
+  for(let c=0;c<n;c++){const t=1<<g[r*n+c];if(cols>>c&1||trees&t||(r&&Math.abs(p[r-1]-c)<2))continue;p[r]=c;go(r+1,cols|1<<c,trees|t)}})(0,0,0);return out}
+// One human step: a forced square, or squares that would leave some line or tree empty.
+function step(n,g,units,open,put){const todo=units.filter(u=>!u.c.some(i=>put[i])).map(u=>({u,o:u.c.filter(i=>open[i])}));
+  todo.sort((a,b)=>a.o.length-b.o.length);
+  for(const {u,o} of todo)if(o.length===1)return{put:o[0],u};
+  for(const {u,o} of todo){if(!o.length)continue;const x=[];for(let i=0;i<n*n;i++)if(open[i]&&!o.includes(i)&&o.every(j=>clash(i,j,n,g)))x.push(i);if(x.length)return{cut:x,u}}
+  for(let i=0;i<n*n;i++)if(open[i])for(const {u,o} of todo)if(!o.includes(i)&&o.every(j=>clash(i,j,n,g)))return{cut:[i],u};
+  return null}
+function logical(n,g){const units=unitsOf(n,g),open=Array(n*n).fill(true),put=Array(n*n).fill(false);let left=n;
+  while(left){const s=step(n,g,units,open,put);if(!s)return false;if(s.cut)s.cut.forEach(i=>open[i]=false);else{put[s.put]=true;left--;for(let i=0;i<n*n;i++)if(i===s.put||clash(i,s.put,n,g))open[i]=false}}return true}
+function joined(g,n,t,skip){const c=[];g.forEach((v,i)=>{if(v===t&&i!==skip)c.push(i)});if(!c.length)return false;const seen=new Set([c[0]]),q=[c[0]];while(q.length)for(const j of near(q.pop(),n))if(g[j]===t&&j!==skip&&!seen.has(j)){seen.add(j);q.push(j)}return seen.size===c.length}
+function make(seed,n){const R=rngOf(seed*7919+n),mix=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  for(let tries=0;tries<3000;tries++){const s=mix([...Array(n).keys()]);if(s.some((v,i)=>i&&Math.abs(v-s[i-1])<2))continue;
+    const g=Array(n*n).fill(-1);s.forEach((c,r)=>g[r*n+c]=r);
+    const w=s.map(()=>.25+R());let empty=n*n-n;
+    while(empty){const i=R()*n*n|0;if(g[i]>=0)continue;const q=near(i,n).filter(j=>g[j]>=0);if(!q.length)continue;const t=g[q[R()*q.length|0]];if(R()<w[t]){g[i]=t;empty--}}
+    for(let k=0;k<80;k++){const all=solve(g,n,2),alt=all.find(a=>a.some((c,r)=>c!==s[r]));
+      if(!alt){if(logical(n,g))return{n,g,sol:s.map((c,r)=>r*n+c)};break}
+      let ok=false;for(const r of mix([...Array(n).keys()])){const i=r*n+alt[r];if(alt[r]===s[r]||!joined(g,n,g[i],i))continue;const q=near(i,n).filter(j=>g[j]!==g[i]);if(q.length){g[i]=g[q[R()*q.length|0]];ok=true;break}}
+      if(!ok)break}}
+  return null}
+const sizeOf=l=>l<3?5:l<8?6:l<18?7:l<36?8:9;
+/*END*/
+{
+const $=i=>document.getElementById(i),board=$('board'),KEY='snooze-canopy';
+// Every theme keeps the same hue order, so the colour names in hints stay true.
+const THEMES={
+Blossom:{t:'#ff9f8a #ffd970 #b5dd7c #5ec4ae #84bdf5 #b49cf0 #f7a3cf #c49a72 #d3d6e0'},
+Rainforest:{s:'light',bg:'#dcebd2',ink:'#17382a',soft:'#4c6b59',pop:'#c2410c',card:'#f8fcf3',fur:'#7a5236',fur2:'#543521',t:'#ee8468 #f2cf5b #9ccb4f #3fa58c #6fadd6 #a48bd0 #e79bb8 #b08357 #cdd3c8'},
+Lagoon:{s:'light',bg:'#c9eef0',ink:'#0b3a4a',soft:'#3d6875',pop:'#d6336c',card:'#f6feff',fur:'#3f5f8a',fur2:'#2a4266',t:'#ff8f80 #ffe27a #a6e07f #35bfae #58a9f0 #9d92ee #ffa9d0 #cfa880 #dfe9ee'},
+Sunset:{s:'light',bg:'#ffd2ae',ink:'#4a1a2c',soft:'#7d4650',pop:'#c81e5b',card:'#fff4ea',fur:'#8a3b4c',fur2:'#5f2434',t:'#ff7a5c #ffcb47 #bccf5a #55b39c #7fa9e0 #a77fd6 #ff93b8 #b97a50 #ecdcd4'},
+Midnight:{s:'dark',bg:'#0f1424',ink:'#edf1ff',soft:'#a3adcb',pop:'#e0406f',card:'#212a45',fur:'#8b78b8',fur2:'#5d4d86',lf:'#ffffff',grid:'#0f142480',t:'#b8503f #a88a1e #5c8a34 #1f7f72 #2f68b0 #6d50b5 #b04c86 #7d5636 #667089'},
+Candy:{s:'light',bg:'#fff',ink:'#24122e',soft:'#6d5a78',pop:'#d6006c',card:'#f1eaf5',fur:'#7b2fa6',fur2:'#551d78',t:'#ff6b57 #ffd91f #86dd3a #14c4a4 #3da5ff #9a6bff #ff7dc6 #c0803f #dcdce6'}};
+const NAMES=['coral','yellow','green','teal','blue','violet','pink','brown','grey'];
+let S={theme:'Blossom',id:'1',cells:'',secs:0,done:{},over:false,part:{},last:1,top:0,hints:null,lives:3},P,units,hist=[],tip=null,note='';
+const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const clock=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+const isDay=()=>S.id[0]==='d';
+const sloths=()=>[...S.cells].flatMap((v,i)=>v==='2'?[i]:[]);
+
+const LIVES=3;let bad=null,badT,last=null;
+function load(id,keep){clearTimeout(popT);clearTimeout(badT);bad=null;last=null;if($('win').open)$('win').close();
+  if(!keep){if(!S.over&&S.lives>0&&(S.lives<LIVES||/[12]/.test(S.cells)))S.part[S.id]={c:S.cells,s:S.secs,l:S.lives};else delete S.part[S.id]}
+  S.id=String(id)[0]==='d'?String(id):String(Math.min(+id,S.top));if(!isDay())S.last=+S.id;P=isDay()?make(+S.id.slice(1),8):make(+S.id,sizeOf(+S.id));units=unitsOf(P.n,P.g);
+  if(!keep||S.cells.length!==P.n*P.n||S.lives<1){S.cells='0'.repeat(P.n*P.n);S.secs=0;S.over=false;S.lives=LIVES;const q=S.part[S.id];if(q&&q.c.length===S.cells.length){S.cells=q.c;S.secs=q.s;S.lives=q.l??LIVES}}
+  // Saves from before lives could hold misplaced sloths: lift them off without a penalty.
+  S.cells=[...S.cells].map((v,i)=>v==='2'&&!P.sol.includes(i)?'0':v).join('');
+  hist=[];tip=null;note='';build();draw();save()}
+function build(){const {n,g}=P;board.style.gridTemplate=`repeat(${n},minmax(0,1fr))/repeat(${n},minmax(0,1fr))`;
+  board.innerHTML=g.map((t,i)=>`<div class="c" role="button" tabindex="${i?-1:0}" data-i="${i}" style="background:var(--t${t})"></div>`).join('')}
+function paint(){const T=THEMES[S.theme]||THEMES.Blossom,st=document.documentElement.style;
+  for(const k of['bg','ink','soft','pop','card','fur','fur2','lf','grid'])T[k]?st.setProperty('--'+k,T[k]):st.removeProperty('--'+k);
+  st.colorScheme=T.s||'';T.t.split(' ').forEach((c,i)=>st.setProperty('--t'+i,c));
+  $('themes').innerHTML=Object.entries(THEMES).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===S.theme}"><i>${v.t.split(' ').map(c=>`<span style="background:${c}"></span>`).join('')}</i>${k}</button>`).join('')}
+// The player's level is the first one they haven't solved; nothing past it is unlocked.
+const reached=()=>{let l=1;while(S.done[l]!==undefined)l++;return l};
+const FREE=5,EVERY=5,solved=()=>Object.keys(S.done).filter(k=>k[0]!=='d').length;
+let won=false,popT;
+function cheer(old){const t=clock(S.secs);
+  $('result').textContent=`${isDay()?'Today’s puzzle':'Level '+S.id} solved in ${t}.`+(old===undefined?'':S.secs<old?' New best time!':` Your best is ${clock(old)}.`)+(won?' You earned a hint!':'');
+  $('onward').textContent=isDay()?'Play level '+resume():'Next level';
+  $('fall').innerHTML=[...Array(18).keys()].map(i=>`<i style="left:${i*37%96}%;background:var(--t${i%9});animation-delay:${i*.09}s"></i>`).join('');
+  if(!$('win').open)$('win').showModal()}
+function draw(){const {n,g}=P,z=sloths();
+  [...board.children].forEach((e,i)=>{const v=S.cells[i];
+    const k=i===bad?'up':v==='2'?'nap':v==='1'?'leaf':'';
+    if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=k==='up'||k==='nap'?`<svg class="s"><use href="#${k}"/></svg>`:k?`<svg class="l"><use href="#lf"/></svg>`:''}
+    e.classList.toggle('bad',i===bad);e.classList.toggle('tip',!!tip&&tip.cells.includes(i));
+    e.setAttribute('aria-label',`Row ${(i/n|0)+1}, column ${i%n+1}, ${NAMES[g[i]]} tree, ${{up:'sloth, awake',nap:'sloth',leaf:'leaf','':'empty'}[k]}`)});
+  if(!S.over&&z.length===n){S.over=true;const old=S.done[S.id];S.done[S.id]=Math.min(old??1e9,S.secs);tip=null;S.top=reached();won=!isDay()&&old===undefined&&solved()%EVERY===0;if(won)S.hints++;popT=setTimeout(cheer,100,old);save()}
+  board.classList.toggle('won',S.over);
+  $('name').textContent=isDay()?'Today’s puzzle':'Level '+S.id;$('count').textContent=`${z.length} of ${n} placed`;$('time').textContent=clock(S.secs);
+  $('say').textContent=S.over?`Everyone’s asleep! Solved in ${clock(S.secs)}.`:tip?tip.text:note?note:'One sloth per tree, row and column. No touching.';
+  $('undo').disabled=!hist.length||S.over||bad!==null;$('clear').disabled=$('hint').disabled=bad!==null;
+  $('lives').setAttribute('aria-label',`${S.lives} of ${LIVES} lives left`);$('lives').innerHTML=[1,2,3].map(k=>`<svg class="${k>S.lives?'gone':''}"><use href="#moon"/></svg>`).join('');
+  $('hint').textContent=S.over?'Next':tip?'Do it':`Hint · ${S.hints}`;$('hint').classList.toggle('hot',S.over||!!tip)}
+const set=(i,v)=>{S.cells=S.cells.slice(0,i)+v+S.cells.slice(i+1)};
+const mark=()=>{hist.push(S.cells);if(hist.length>300)hist.shift();tip=null;note=''};
+// One tap lays or lifts a leaf; a second quick tap on the same square places a sloth. A wrong sloth costs a life.
+function tap(i){if(S.over||bad!==null||S.cells[i]==='2')return;const now=performance.now();
+  if(last&&last.i===i&&now-last.t<450){S.cells=last.base;hist.pop();last=null;if(!P.sol.includes(i))return oops(i);mark();set(i,'2')}
+  else{last={i,t:now,base:S.cells};mark();set(i,S.cells[i]==='1'?'0':'1')}
+  draw();save()}
+function oops(i){bad=i;tip=null;S.lives--;note=S.lives?`Not there! ${S.lives} ${S.lives===1?'life':'lives'} left.`:'Not there! That was your last life.';draw();save();
+  badT=setTimeout(()=>{bad=null;draw();if(S.lives<1&&!$('lost').open)$('lost').showModal()},750)}
+
+// A tap cycles a square; a drag lays (or lifts) leaves.
+let drag=null;
+const at=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.c');return c?+c.dataset.i:-1};
+board.addEventListener('pointerdown',e=>{const i=at(e);if(i<0||S.over||bad!==null||e.button)return;drag={i,on:false};try{board.setPointerCapture(e.pointerId)}catch(x){}});
+board.addEventListener('pointermove',e=>{if(!drag)return;const i=at(e);if(i<0||(i===drag.i&&!drag.on))return;
+  const lay=j=>{if(S.cells[j]!=='2')set(j,drag.v)};
+  if(!drag.on){mark();drag.on=true;drag.v=S.cells[drag.i]==='1'?'0':'1';lay(drag.i)}lay(i);draw()});
+board.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(d.on)save();else tap(d.i)});
+board.addEventListener('pointercancel',()=>{drag=null});
+board.addEventListener('keydown',e=>{const i=+e.target.dataset?.i,n=P.n;if(isNaN(i))return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(i);return}
+  const j={ArrowUp:i-n,ArrowDown:i+n,ArrowLeft:i%n?i-1:-1,ArrowRight:i%n<n-1?i+1:-1}[e.key];
+  if(j===undefined)return;e.preventDefault();const t=board.children[j];if(t){e.target.tabIndex=-1;t.tabIndex=0;t.focus()}});
+
+function findHint(){const {n,g,sol}=P,z=sloths();
+  const lost=sol.filter(i=>S.cells[i]==='1');if(lost.length)return{cells:[lost[0]],v:'0',text:'This leaf is covering a good sleeping spot.'};
+  const put=[...S.cells].map(v=>v==='2'),open=put.map((p,i)=>S.cells[i]==='0'&&!z.some(a=>clash(a,i,n,g)));
+  const s=step(n,g,units,open,put),name=u=>u.t==='row'?'row '+(u.k+1):u.t==='col'?'column '+(u.k+1):`the ${NAMES[u.k]} tree`;
+  if(!s){const i=sol.find(i=>!put[i]);return{cells:[i],v:'2',text:'A sloth sleeps here.'}}
+  return s.cut?{cells:s.cut,v:'1',text:`A sloth here would leave ${name(s.u)} with no free spot.`}:{cells:[s.put],v:'2',text:`This is the only spot left in ${name(s.u)}.`}}
+// The level to carry on with: the last one played, or the next unsolved one after it.
+const resume=()=>{let l=S.last;while(S.done[l]!==undefined)l++;return l};
+const onward=()=>load(isDay()?resume():+S.id+1);
+let page=0;
+const inPlay=()=>location.hash==='#play';
+function home(){const d='d'+today(),n=resume(),from=page*30+1;
+  $('date').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('dstat').textContent=S.done[d]!==undefined?`Solved in ${clock(S.done[d])}`:S.id===d&&/[12]/.test(S.cells)||S.part[d]?'Carry on':'Ready to play';
+  $('go').textContent=(n===+S.id&&/[12]/.test(S.cells)||S.part[n]?'Continue level ':'Play level ')+n;
+  const to=Math.min(from+29,S.top);
+  $('range').textContent=from===to?'Level '+to:`Levels ${from}–${to}`;$('pp').disabled=!page;$('pn').disabled=to>=S.top;
+  $('pp').hidden=$('pn').hidden=$('jump').hidden=S.top<=30;$('num').max=S.top;$('num').placeholder='1–'+S.top;
+  $('levels').innerHTML=[...Array(to-from+1).keys()].map(i=>{const l=from+i,ok=S.done[l]!==undefined;return `<button data-l="${l}" class="${ok?'done':''}" ${l===n?'aria-current="true"':''} aria-label="Level ${l}${ok?', solved':''}">${l}</button>`}).join('')}
+function view(){const p=inPlay();$('play').hidden=!p;$('home').hidden=p;$('back').hidden=!p;$('logo').style.display=p?'none':'';$('time').hidden=!p;
+  if(!p){if($('lost').open)$('lost').close();if(S.lives<1)load(S.id);clearTimeout(popT);if($('win').open)$('win').close();save();page=(resume()-1)/30|0;home()}scrollTo(0,0)}
+const goHome=()=>{location.hash='home'};
+const open=id=>{if(String(id)!==S.id)load(id);location.hash='play';view()};
+addEventListener('hashchange',view);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!inPlay())home()});
+$('hint').onclick=()=>{if(S.over)return onward();if(tip){const t=tip;mark();t.cells.forEach(i=>set(i,t.v));save()}else if(S.hints>0){S.hints--;note='';tip=findHint();save()}else{const k=EVERY-solved()%EVERY;note=`No hints left. Solve ${k} more ${k===1?'level':'levels'} to earn one.`}draw()};
+$('retry').onclick=()=>$('lost').close();$('quit').onclick=()=>{$('lost').close();goHome()};$('lost').onclose=()=>{if(S.lives<1)load(S.id)};
+$('onward').onclick=()=>{onward();scrollTo({top:0})};$('stay').onclick=()=>$('win').close();
+$('undo').onclick=()=>{if(hist.length&&!S.over){S.cells=hist.pop();tip=null;draw();save()}};
+$('clear').onclick=()=>{if(S.over){load(S.id);return}mark();S.cells='0'.repeat(P.n*P.n);note='Cleared. Undo brings it back.';draw();save()};
+// Starting over asks three times. The buttons swap places and pause for a moment, so quick taps can't run through it.
+const ASK=[['Start over?','Are you sure you want to go back to level 1?','Yes, start over'],['Are you double sure?','Your solved levels and best times will be wiped, and you’ll go back to 5 hints.','Yes, I’m double sure'],['Are you triple sure?','This is the last check. You can’t get them back.','Yes, wipe my levels']];
+let check=0,hold;
+function sure(n){check=n;const[h,p,y]=ASK[n];$('sh').textContent=h;$('sp').textContent=p;$('sy').textContent=y;$('sn').textContent=`Check ${n+1} of 3`;$('sb').className=n===1?'flip':'';
+  $('sy').disabled=true;clearTimeout(hold);hold=setTimeout(()=>$('sy').disabled=false,700);if(!$('sure').open)$('sure').showModal();$('sx').focus({preventScroll:true})}
+$('reset').onclick=()=>sure(0);$('sx').onclick=()=>$('sure').close();$('sure').onclose=()=>clearTimeout(hold);
+$('sy').onclick=()=>{if(check<2)return sure(check+1);
+  S.done=Object.fromEntries(Object.entries(S.done).filter(([k])=>k[0]==='d'));S.part={};S.top=1;S.hints=FREE;S.over=true;load(1);$('sure').close();$('set').close();if(inPlay())goHome();else view()};
+$('gear').onclick=()=>$('set').showModal();$('ok').onclick=()=>$('set').close();
+$('set').onclick=e=>{if(e.target===$('set'))$('set').close()};
+$('themes').onclick=e=>{const b=e.target.closest('button');if(b){S.theme=b.dataset.t;paint();save();$('themes').querySelector(`[data-t="${S.theme}"]`).focus({preventScroll:true})}};
+$('daily').onclick=()=>open('d'+today());$('go').onclick=()=>open(resume());
+$('pp').onclick=()=>{page--;home()};$('pn').onclick=()=>{page++;home()};
+$('levels').onclick=e=>{const l=e.target.dataset.l;if(l)open(l)};
+$('jump').onsubmit=e=>{e.preventDefault();const l=Math.floor(+$('num').value);if(l>=1&&l<=S.top){$('num').value='';$('num').blur();open(l)}};
+$('back').onclick=$('leave').onclick=goHome;
+setInterval(()=>{if(inPlay()&&!$('set').open&&!S.over&&!document.hidden&&/[12]/.test(S.cells)){S.secs++;$('time').textContent=clock(S.secs);if(S.secs%5===0)save()}},1000);
+
+const start=d=>{let o=d&&d.cells!==undefined?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(o&&/^d?\d+$/.test(o.id))S={...S,...o};if(!Object.hasOwn(THEMES,S.theme))S.theme='Blossom';
+if(!Number.isInteger(S.hints))S.hints=FREE+Math.floor(solved()/EVERY);S.top=reached();S.last=Math.min(S.last,S.top);
+  paint();load(S.id,isDay()||+S.id<=S.top);view()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>

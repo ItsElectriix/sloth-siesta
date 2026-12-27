@@ -1,0 +1,14 @@
+{
+  "tag": "v1.2",
+  "title": "Sloth Siesta 1.2",
+  "alpha": false,
+  "notes": [
+    "First release on GitHub",
+    "Put one sloth in every tree, row and column, with no two touching",
+    "Levels that unlock one at a time, plus a new puzzle every day",
+    "3 lives per level, and hints you earn as you go",
+    "Six themes, no ads, and it plays offline",
+    "The app now tells you when an update is ready",
+    "Already have the app? Install this over it. Don't uninstall first, or your levels will be wiped"
+  ]
+}
