@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Sloth Siesta</title>
-<meta name="claude:search" content="A sloth logic puzzle game. Place one sleeping sloth in every tree, row and column of a coloured grid, with no two touching, and three lives per puzzle. A home page holds the daily puzzle, the levels unlocked so far, from 5x5 to 9x9 grids, and settings, hints that explain themselves, undo and a timer. Similar genre: Queens, Star Battle, cat sudoku. Compact, modern look in that fits one phone screen, with six colour themes.">
+<meta name="claude:search" content="A sloth logic puzzle game. Place one sleeping sloth in every tree, row and column of a coloured grid, with no two touching, and three lives per puzzle. A home page holds the daily puzzle, a daily streak with hint rewards, the levels unlocked so far, from 5x5 to 9x9 grids, and settings, hints that explain themselves, undo and a timer. Similar genre: Queens, Star Battle, cat sudoku. Compact, modern look in that fits one phone screen, with six colour themes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&display=swap">
 <style>
@@ -48,7 +48,9 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 <style>
 #daily{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border-radius:26px;background:var(--fur);color:#fff;text-align:left}
 #daily svg{width:92px;height:92px;flex:none}#daily b{display:block;font-size:23px;line-height:1.1;font-weight:700}#daily small{display:block;font-size:15px;margin-top:5px}
-#go{width:100%;min-height:54px;border-radius:27px;font-size:18px;margin:12px 0 22px}
+#go{width:100%;min-height:54px;border-radius:27px;font-size:18px;margin:12px 0}
+#streak{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px 12px 12px;border-radius:26px;margin-bottom:22px;text-align:left}#streak>span:last-child{flex:1}#streak b{display:block;font-weight:700;font-size:17px;line-height:1.2}#streak small{display:block;font-size:14px;color:var(--soft)}#streak i{display:block;height:8px;margin-top:7px;border-radius:4px;background:var(--bg);overflow:hidden}#streak u{display:block;height:100%;border-radius:4px;background:var(--pop)}
+#sd{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:6px 90% 6px 90%;background:var(--t2);color:#23391a;font-size:21px;font-weight:700}
 .pager{display:flex;align-items:center;gap:8px}h2{margin:0;flex:1;font:700 19px/1.1 Outfit,system-ui,sans-serif}
 #levels{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0}#levels button{padding:0;border-radius:14px}#levels .done{background:var(--fur);color:#fff}#levels [aria-current]{outline:3px solid var(--pop)}
 #jump{display:flex;gap:8px;align-items:center}#jump label{flex:1}#jump input{width:92px;height:44px;border:0;border-radius:22px;background:var(--card);color:var(--ink);font:500 16px Outfit,system-ui,sans-serif;text-align:center}
@@ -56,6 +58,7 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 <section id="home">
 <button id="daily"><svg aria-hidden="true"><use href="#nap"/></svg><span><b>Today’s puzzle</b><small id="date"></small><small id="dstat"></small></span></button>
 <button id="go" class="hot">Play level 1</button>
+<button id="streak" aria-haspopup="dialog"><span id="sd" aria-hidden="true"></span><span><b id="st"></b><small id="sm"></small><i><u id="sp2"></u></i></span></button>
 <div class="pager"><h2 id="range">Levels 1–30</h2><button id="pp" aria-label="Lower levels"><svg class="ic" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button><button id="pn" aria-label="Higher levels"><svg class="ic" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div>
 <div id="levels"></div>
 <form id="jump"><label for="num">Jump to a level</label><input id="num" type="number" inputmode="numeric" min="1"  required><button>Go</button></form>
@@ -93,7 +96,7 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 <div class="keys"><button id="undo"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5.500 5.500 0 010 11h-3"/></svg></i>Undo</button><button id="clear"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/></svg></i>Clear</button><button id="hint"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 17a7 7 0 116 0v2H9zM10 22h4"/></svg></i><span id="hl">Hint</span><b id="hb"></b></button></div>
 </section>
 <dialog id="set" aria-label="Settings"><h2>Theme</h2><div id="themes"></div><h2>How to play</h2>
-<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
+<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li><li>Solve a puzzle every day to build a streak. Longer streaks earn more hints.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
 </main>
 
 <style>
@@ -118,7 +121,14 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 #lost[open]{animation:rise .2s}#lost::backdrop{background:#150b18a6}#lost svg{width:112px;height:112px}#lost h2{margin:6px 0 4px;font-size:28px}#lost p{margin:0 0 18px;color:var(--soft)}#lost button{width:100%}#retry{min-height:50px}#quit{background:none;color:var(--soft)}
 </style>
 <dialog id="lost" aria-labelledby="lh"><svg aria-hidden="true"><use href="#up"/></svg><h2 id="lh">Out of lives</h2><p>You woke the sloths! The board starts again with 3 lives.</p><button id="retry" class="hot">Try again</button><button id="quit">Home</button></dialog>
-<dialog id="win" aria-labelledby="cheer"><div id="fall" aria-hidden="true"></div><svg aria-hidden="true"><use href="#nap"/></svg><h2 id="cheer">Well done!</h2><p id="result"></p><button id="onward" class="hot">Next level</button><div class="row"><button id="stay">See board</button><button id="leave">Home</button></div></dialog>
+<style>
+#days{width:min(320px,100% - 40px);max-height:calc(100dvh - 32px);border:0;border-radius:28px;padding:24px 20px 20px;background:var(--card);color:var(--ink);text-align:center}
+#days::backdrop{background:#150b18a6}#days h2{font-size:25px}#days p{margin:8px 0 14px;font-size:15px;color:var(--soft)}#days button{width:100%;margin-top:14px}
+#dl{list-style:none;margin:0;padding:0;display:grid;gap:5px}#dl li{display:flex;justify-content:space-between;margin:0;padding:8px 14px;border-radius:14px;background:var(--bg)}#dl .got{background:var(--fur);color:#fff}#dl .nxt{outline:3px solid var(--pop)}
+#win #prize{margin:-8px 0 18px;padding:10px 12px;border-radius:16px;background:var(--bg);color:var(--ink)}#prize.big{background:var(--fur)!important;color:#fff!important;font-weight:700}
+</style>
+<dialog id="days" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp"></p><ul id="dl"></ul><button id="dk" class="hot">Done</button></dialog>
+<dialog id="win" aria-labelledby="cheer"><div id="fall" aria-hidden="true"></div><svg aria-hidden="true"><use href="#nap"/></svg><h2 id="cheer">Well done!</h2><p id="result"></p><p id="prize" hidden></p><button id="onward" class="hot">Next level</button><div class="row"><button id="stay">See board</button><button id="leave">Home</button></div></dialog>
 
 <script>
 /*ENGINE*/
@@ -163,7 +173,7 @@ Sunset:{s:'light',bg:'#ffd2ae',ink:'#4a1a2c',soft:'#7d4650',pop:'#c81e5b',card:'
 Midnight:{s:'dark',bg:'#0f1424',ink:'#edf1ff',soft:'#a3adcb',pop:'#e0406f',card:'#212a45',fur:'#8b78b8',fur2:'#5d4d86',lf:'#ffffff',grid:'#0f142480',t:'#b8503f #a88a1e #5c8a34 #1f7f72 #2f68b0 #6d50b5 #b04c86 #7d5636 #667089'},
 Candy:{s:'light',bg:'#fff',ink:'#24122e',soft:'#6d5a78',pop:'#d6006c',card:'#f1eaf5',fur:'#7b2fa6',fur2:'#551d78',t:'#ff6b57 #ffd91f #86dd3a #14c4a4 #3da5ff #9a6bff #ff7dc6 #c0803f #dcdce6'}};
 const NAMES=['coral','yellow','green','teal','blue','violet','pink','brown','grey'];
-let S={theme:'Blossom',id:'1',cells:'',secs:0,done:{},over:false,part:{},last:1,top:0,hints:null,lives:3},P,units,hist=[],tip=null,note='';
+let S={theme:'Blossom',id:'1',cells:'',secs:0,done:{},over:false,part:{},last:1,top:0,hints:null,lives:3,streak:{n:0,last:0,best:0}},P,units,hist=[],tip=null,note='';
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const clock=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
@@ -187,9 +197,28 @@ function paint(){const T=THEMES[S.theme]||THEMES.Blossom,st=document.documentEle
 // The player's level is the first one they haven't solved; nothing past it is unlocked.
 const reached=()=>{let l=1;while(S.done[l]!==undefined)l++;return l};
 const FREE=5,EVERY=5,solved=()=>Object.keys(S.done).filter(k=>k[0]!=='d').length;
-let won=false,popT;
+let won=false,popT,prize=null;
+// Daily streak: solving any puzzle counts the day once. Missing a whole day starts it again.
+const STEPS=[[3,1],[7,3],[14,5],[30,10],[50,15],[100,30]];
+const dayNo=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const gift=n=>n>100?(n%50?0:30+(n-100)/5):STEPS.find(q=>q[0]===n)?.[1]||0; // after 100 days, every 50 days pays 10 more than the last
+const nextStep=n=>{let k=n+1;while(!gift(k))k++;return k};
+const run=()=>S.streak.last>=dayNo()-1?S.streak.n:0;
+const many=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function countDay(){const t=S.streak,d=dayNo();prize=null;
+  if(t.last>=d){t.last=d;return} // already counted, or the phone's clock went back
+  const n=run()+1,h=gift(n),k=nextStep(n);S.streak={n,last:d,best:Math.max(t.best,n)};S.hints+=h;
+  prize={big:h>0,text:h?`${n}-day streak! You earned ${many(h,'hint')}.`:`${many(n,'day')} in a row. ${k-n} more for ${many(gift(k),'hint')}.`}}
+function streak(){const n=run(),k=nextStep(n),from=Math.max(0,...STEPS.map(q=>q[0]).filter(x=>x<=n),n>100?n-n%50:0),done=S.streak.last>=dayNo();
+  $('sd').textContent=n;$('st').textContent=n?`${many(n,'day')} in a row`:'Start a daily streak';
+  $('sm').textContent=n&&!done?'Solve a puzzle today to keep it going':`${many(k-n,'more day')} for ${many(gift(k),'hint')}`;
+  $('sp2').style.width=(n-from)/(k-from)*100+'%';
+  $('dh').textContent=$('st').textContent;$('dp').textContent='Solve at least one puzzle a day. Miss a day and it starts again.'+(S.streak.best?` Your longest is ${many(S.streak.best,'day')}.`:'');
+  const list=[...STEPS];if(k>100)list.splice(0,3);if(k>100)list.push([k,gift(k)]);
+  $('dl').innerHTML=list.map(([a,h])=>`<li class="${a<=n?'got':a===k?'nxt':''}"><span>${a} days</span><span>${many(h,'hint')}</span></li>`).join('')+`<li><span>Every 50 days after</span><span>Even more</span></li>`}
 function cheer(old){const t=clock(S.secs);
   $('result').textContent=`${isDay()?'Today’s puzzle':'Level '+S.id} solved in ${t}.`+(old===undefined?'':S.secs<old?' New best time!':` Your best is ${clock(old)}.`)+(won?' You earned a hint!':'');
+  $('prize').hidden=!prize;$('prize').textContent=prize?.text||'';$('prize').className=prize?.big?'big':'';
   $('onward').textContent=isDay()?'Play level '+resume():'Next level';
   $('fall').innerHTML=[...Array(18).keys()].map(i=>`<i style="left:${i*37%96}%;background:var(--t${i%9});animation-delay:${i*.09}s"></i>`).join('');
   if(!$('win').open)$('win').showModal()}
@@ -199,7 +228,7 @@ function draw(){const {n,g}=P,z=sloths();
     if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=k==='up'||k==='nap'?`<svg class="s"><use href="#${k}"/></svg>`:k?`<svg class="l"><use href="#lf"/></svg>`:''}
     e.classList.toggle('bad',i===bad);e.classList.toggle('tip',!!tip&&tip.cells.includes(i));
     e.setAttribute('aria-label',`Row ${(i/n|0)+1}, column ${i%n+1}, ${NAMES[g[i]]} tree, ${{up:'sloth, awake',nap:'sloth',leaf:'leaf','':'empty'}[k]}`)});
-  if(!S.over&&z.length===n){S.over=true;const old=S.done[S.id];S.done[S.id]=Math.min(old??1e9,S.secs);tip=null;S.top=reached();won=!isDay()&&old===undefined&&solved()%EVERY===0;if(won)S.hints++;popT=setTimeout(cheer,100,old);save()}
+  if(!S.over&&z.length===n){S.over=true;const old=S.done[S.id];S.done[S.id]=Math.min(old??1e9,S.secs);tip=null;S.top=reached();won=!isDay()&&old===undefined&&solved()%EVERY===0;if(won)S.hints++;countDay();popT=setTimeout(cheer,100,old);save()}
   board.classList.toggle('won',S.over);
   $('name').textContent=isDay()?'Today’s puzzle':'Level '+S.id;const togo=n-z.length,home=new Set(z.map(i=>g[i])),words=`${togo} ${togo===1?'sloth':'sloths'} left`;$('count').textContent=words;
   // One little sloth per tree, in its colour, ticked off once that tree has its sloth.
@@ -243,7 +272,7 @@ const resume=()=>{let l=S.last;while(S.done[l]!==undefined)l++;return l};
 const onward=()=>load(isDay()?resume():+S.id+1);
 let page=0;
 const inPlay=()=>location.hash==='#play';
-function home(){const d='d'+today(),n=resume(),from=page*30+1;
+function home(){streak();const d='d'+today(),n=resume(),from=page*30+1;
   $('date').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   $('dstat').textContent=S.done[d]!==undefined?`Solved in ${clock(S.done[d])}`:S.id===d&&/[12]/.test(S.cells)||S.part[d]?'Carry on':'Ready to play';
   $('go').textContent=(n===+S.id&&/[12]/.test(S.cells)||S.part[n]?'Continue level ':'Play level ')+n;
@@ -277,6 +306,7 @@ $('daily').onclick=()=>open('d'+today());$('go').onclick=()=>open(resume());
 $('pp').onclick=()=>{page--;home()};$('pn').onclick=()=>{page++;home()};
 $('levels').onclick=e=>{const l=e.target.dataset.l;if(l)open(l)};
 $('jump').onsubmit=e=>{e.preventDefault();const l=Math.floor(+$('num').value);if(l>=1&&l<=S.top){$('num').value='';$('num').blur();open(l)}};
+$('streak').onclick=()=>{streak();$('days').showModal()};$('dk').onclick=()=>$('days').close();$('days').onclick=e=>{if(e.target===$('days'))$('days').close()};
 $('back').onclick=$('leave').onclick=goHome;
 setInterval(()=>{if(inPlay()&&!$('set').open&&!S.over&&!document.hidden&&/[12]/.test(S.cells)){S.secs++;$('time').textContent=clock(S.secs);if(S.secs%5===0)save()}},1000);
 
