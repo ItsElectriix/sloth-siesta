@@ -73,7 +73,7 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 
 <style>
 #board{width:100%;display:grid;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
-.c{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid transparent;background-clip:padding-box;border-radius:22%}
+.c{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid transparent;background-clip:padding-box;border-radius:22%;box-shadow:inset 0 0 0 1.5px #fff}
 .c svg{width:86%;height:86%;pointer-events:none}.c .l{width:36%;height:36%;opacity:.75}
 .c .s{animation:pop .22s cubic-bezier(.3,1.6,.6,1)}.c.tip::after{content:"";position:absolute;inset:0;border:3px solid var(--pop);border-radius:20%}
 .c.bad{box-shadow:inset 0 0 0 3px var(--pop)}.c.bad .s{animation:shake .3s 2}@keyframes shake{25%{transform:translateX(-9%) rotate(-7deg)}75%{transform:translateX(9%) rotate(7deg)}}
@@ -81,8 +81,9 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 @keyframes pop{from{transform:scale(.5)}}@keyframes snore{50%{transform:scale(1.07,.95)}}
 #left{display:flex;justify-content:center;gap:6px;margin-bottom:8px}#left span{position:relative;width:28px;height:29px}#left svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}#left .in svg:first-child{opacity:.28}#left .tick{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 #say{min-height:44px;margin:10px 0;text-align:center;display:grid;place-items:center;font-size:15px;line-height:1.3;color:var(--soft)}
-.keys{display:flex;justify-content:space-evenly}.keys button{position:relative;background:none;padding:0;width:84px;font-size:14px;border-radius:20px}.keys i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;background:var(--card)}.keys .ic{width:28px;height:28px}
+.keys{display:flex;justify-content:space-evenly}.keys button{position:relative;background:none;padding:0;flex:0 1 84px;font-size:14px;border-radius:20px}.keys i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;background:var(--card)}.keys .ic{width:28px;height:28px}
 #hb{position:absolute;top:-3px;right:5px;min-width:26px;padding:0 7px;border-radius:13px;background:var(--pop);color:#fff;font-size:14px;line-height:26px}
+#again.hot{background:none;color:var(--ink)}#again.hot i{background:var(--pop);color:#fff}
 #hint.hot{background:none;color:var(--ink)}#hint.hot i{background:var(--pop);color:#fff}
 #themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#themes[hidden]{display:none}#themes button{padding:10px;border-radius:16px;text-align:left}#themes [aria-pressed=true]{outline:3px solid var(--pop)}#themes i{display:flex;height:22px;border-radius:7px;overflow:hidden;margin-bottom:6px}#themes i span{flex:1}
 #help{margin:0;padding-left:20px;font-size:15px;color:var(--soft)}li{margin:4px 0}
@@ -93,10 +94,10 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 <div id="left" role="img"></div>
 <div id="board" role="group" aria-label="Puzzle board"></div>
 <div id="say" aria-live="polite"></div>
-<div class="keys"><button id="undo"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5.500 5.500 0 010 11h-3"/></svg></i>Undo</button><button id="clear"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/></svg></i>Clear</button><button id="hint"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 17a7 7 0 116 0v2H9zM10 22h4"/></svg></i><span id="hl">Hint</span><b id="hb"></b></button></div>
+<div class="keys"><button id="undo"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5.500 5.500 0 010 11h-3"/></svg></i>Undo</button><button id="clear"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/></svg></i>Clear</button><button id="again"><i><svg class="ic" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 11-2.500-5.600L19.500 9M19.500 4v5h-5"/></svg></i><span id="al">Restart</span></button><button id="hint"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 17a7 7 0 116 0v2H9zM10 22h4"/></svg></i><span id="hl">Hint</span><b id="hb"></b></button></div>
 </section>
 <dialog id="set" aria-label="Settings"><h2>Theme</h2><div id="themes"></div><h2>How to play</h2>
-<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li><li>Solve a puzzle every day to build a streak. Longer streaks earn more hints.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
+<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>Clear empties the board. Restart also gives back your lives and resets the timer.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li><li>Solve a puzzle every day to build a streak. Longer streaks earn more hints.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
 </main>
 
 <style>
@@ -171,7 +172,7 @@ Rainforest:{s:'light',bg:'#dcebd2',ink:'#17382a',soft:'#4c6b59',pop:'#c2410c',ca
 Lagoon:{s:'light',bg:'#c9eef0',ink:'#0b3a4a',soft:'#3d6875',pop:'#d6336c',card:'#f6feff',fur:'#3f5f8a',fur2:'#2a4266',t:'#ff8f80 #ffe27a #a6e07f #35bfae #58a9f0 #9d92ee #ffa9d0 #cfa880 #dfe9ee'},
 Sunset:{s:'light',bg:'#ffd2ae',ink:'#4a1a2c',soft:'#7d4650',pop:'#c81e5b',card:'#fff4ea',fur:'#8a3b4c',fur2:'#5f2434',t:'#ff7a5c #ffcb47 #bccf5a #55b39c #7fa9e0 #a77fd6 #ff93b8 #b97a50 #ecdcd4'},
 Midnight:{s:'dark',bg:'#0f1424',ink:'#edf1ff',soft:'#a3adcb',pop:'#e0406f',card:'#212a45',fur:'#8b78b8',fur2:'#5d4d86',lf:'#ffffff',grid:'#0f142480',t:'#b8503f #a88a1e #5c8a34 #1f7f72 #2f68b0 #6d50b5 #b04c86 #7d5636 #667089'},
-Candy:{s:'light',bg:'#fff',ink:'#24122e',soft:'#6d5a78',pop:'#d6006c',card:'#f1eaf5',fur:'#7b2fa6',fur2:'#551d78',t:'#ff6b57 #ffd91f #86dd3a #14c4a4 #3da5ff #9a6bff #ff7dc6 #c0803f #dcdce6'}};
+Candy:{s:'light',bg:'#fbdcee',ink:'#24122e',soft:'#6d5a78',pop:'#d6006c',card:'#fff',fur:'#7b2fa6',fur2:'#551d78',t:'#ff6b57 #ffd91f #86dd3a #14c4a4 #3da5ff #9a6bff #ff7dc6 #c0803f #dcdce6'}};
 const NAMES=['coral','yellow','green','teal','blue','violet','pink','brown','grey'];
 let S={theme:'Blossom',id:'1',cells:'',secs:0,done:{},over:false,part:{},last:1,top:0,hints:null,lives:3,streak:{n:0,last:0,best:0}},P,units,hist=[],tip=null,note='';
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
@@ -234,7 +235,7 @@ function draw(){const {n,g}=P,z=sloths();
   // One little sloth per tree, in its colour, ticked off once that tree has its sloth.
   $('left').setAttribute('aria-label',words);$('left').innerHTML=[...Array(n).keys()].map(t=>`<span class="${home.has(t)?'in':''}"><svg style="fill:var(--t${t})"><use href="#shape"/></svg>${home.has(t)?'<svg class="tick" viewBox="0 0 24 24"><path d="M7 14l4 4 7-8"/></svg>':''}</span>`).join('');$('time').textContent=clock(S.secs);
   $('say').textContent=S.over?`Everyone’s asleep! Solved in ${clock(S.secs)}.`:tip?tip.text:note?note:'Tap for a leaf, double-tap for a sloth.';
-  $('undo').disabled=!hist.length||S.over||bad!==null;$('clear').disabled=$('hint').disabled=bad!==null;
+  $('undo').disabled=!hist.length||S.over||bad!==null;$('clear').disabled=$('hint').disabled=$('again').disabled=bad!==null;
   $('lives').setAttribute('aria-label',`${S.lives} of ${LIVES} lives left`);$('lives').innerHTML=[1,2,3].map(k=>`<svg class="${k>S.lives?'gone':''}"><use href="#moon"/></svg>`).join('');
   $('hl').textContent=S.over?'Next':tip?'Do it':'Hint';$('hb').textContent=S.hints;$('hb').hidden=S.over||!!tip;$('hint').setAttribute('aria-label',S.over?'Next level':tip?'Do it':`Hint, ${S.hints} left`);$('hint').classList.toggle('hot',S.over||!!tip)}
 const set=(i,v)=>{S.cells=S.cells.slice(0,i)+v+S.cells.slice(i+1)};
@@ -289,6 +290,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!inPlay()
 $('hint').onclick=()=>{if(S.over)return onward();if(tip){const t=tip;mark();t.cells.forEach(i=>set(i,t.v));save()}else if(S.hints>0){S.hints--;note='';tip=findHint();save()}else{const k=EVERY-solved()%EVERY;note=`No hints left. Solve ${k} more ${k===1?'level':'levels'} to earn one.`}draw()};
 $('retry').onclick=()=>$('lost').close();$('quit').onclick=()=>{$('lost').close();goHome()};$('lost').onclose=()=>{if(S.lives<1)load(S.id)};
 $('onward').onclick=()=>{onward();scrollTo({top:0})};$('stay').onclick=()=>$('win').close();
+// Restart gives back all lives, the board and the timer. The first tap only asks, so a stray one can't wipe a puzzle.
+let calmT;
+const calm=()=>{clearTimeout(calmT);$('again').classList.remove('hot');$('al').textContent='Restart'};
+$('again').onclick=()=>{if(!$('again').classList.contains('hot')){$('again').classList.add('hot');$('al').textContent='Sure?';calmT=setTimeout(calm,3000);return}
+  calm();S.lives=0;load(S.id);note=`Fresh start! You have ${LIVES} lives again.`;draw()};
 $('undo').onclick=()=>{if(hist.length&&!S.over){S.cells=hist.pop();tip=null;draw();save()}};
 $('clear').onclick=()=>{if(S.over){load(S.id);return}mark();S.cells='0'.repeat(P.n*P.n);note='Cleared. Undo brings it back.';draw();save()};
 // Starting over asks three times. The buttons swap places and pause for a moment, so quick taps can't run through it.
@@ -327,7 +333,7 @@ if(hot?.ready)hot.ready(start);else start(hot?.data);
 <dialog id="upd" aria-labelledby="ut"><h2 id="ut">Update needed</h2><p id="uv"></p><p id="un"></p><button id="uy" class="hot">Update now</button><button id="ul">Later</button></dialog>
 <script>
 {
-const $=i=>document.getElementById(i),VER='1.3.3',D=window.Droid;
+const $=i=>document.getElementById(i),VER='1.3.4',D=window.Droid;
 $('home').insertAdjacentHTML('afterbegin','<button id="news" hidden>Update needed: tap to get it</button>');
 $('ok').insertAdjacentHTML('beforebegin',`<div id="ver"><span>Version ${VER}<small id="us" role="status"></small></span><button id="uc">Check for updates</button></div>`);
 let whole=false,asked=false;
@@ -354,5 +360,5 @@ if($('levels').children.length||location.hash==='#play')D?.ok();
 D?.check();
 }
 </script>
-<!--game:5-->
+<!--game:6-->
 </body></html>
