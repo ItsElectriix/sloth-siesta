@@ -1,7 +1,7 @@
 {
   "code": 3,
-  "game": 7,
-  "loud": 7,
-  "name": "1.3.5",
-  "notes": "Bigger, bolder leaves that are easier to see. Also new: white lines around the squares, and a Restart button that gives back your lives."
+  "game": 8,
+  "loud": 8,
+  "name": "1.3.6",
+  "notes": "Make the game your own: pick every colour yourself in Settings, and switch between light and dark mode. The white lines are thinner too."
 }
