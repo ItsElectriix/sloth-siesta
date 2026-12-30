@@ -72,10 +72,10 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 </ul>
 
 <style>
-#board{width:100%;display:grid;aspect-ratio:1;overflow:hidden;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none}
-.c{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 .5px var(--grid)}
+#board{width:100%;display:grid;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
+.c{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid transparent;background-clip:padding-box;border-radius:22%}
 .c svg{width:86%;height:86%;pointer-events:none}.c .l{width:36%;height:36%;opacity:.75}
-.c .s{animation:pop .22s cubic-bezier(.3,1.6,.6,1)}.c.tip::after{content:"";position:absolute;inset:2px;border:3px solid var(--pop);border-radius:9px}
+.c .s{animation:pop .22s cubic-bezier(.3,1.6,.6,1)}.c.tip::after{content:"";position:absolute;inset:0;border:3px solid var(--pop);border-radius:20%}
 .c.bad{box-shadow:inset 0 0 0 3px var(--pop)}.c.bad .s{animation:shake .3s 2}@keyframes shake{25%{transform:translateX(-9%) rotate(-7deg)}75%{transform:translateX(9%) rotate(7deg)}}
 .won .s{animation:snore 2.4s ease-in-out infinite}
 @keyframes pop{from{transform:scale(.5)}}@keyframes snore{50%{transform:scale(1.07,.95)}}
@@ -189,7 +189,7 @@ function load(id,keep){clearTimeout(popT);clearTimeout(badT);bad=null;last=null;
   S.cells=[...S.cells].map((v,i)=>v==='2'&&!P.sol.includes(i)?'0':v).join('');
   hist=[];tip=null;note='';build();draw();save()}
 function build(){const {n,g}=P;board.style.gridTemplate=`repeat(${n},minmax(0,1fr))/repeat(${n},minmax(0,1fr))`;
-  board.innerHTML=g.map((t,i)=>`<div class="c" role="button" tabindex="${i?-1:0}" data-i="${i}" style="background:var(--t${t})"></div>`).join('')}
+  board.innerHTML=g.map((t,i)=>`<div class="c" role="button" tabindex="${i?-1:0}" data-i="${i}" style="background-color:var(--t${t})"></div>`).join('')}
 function paint(){const T=THEMES[S.theme]||THEMES.Blossom,st=document.documentElement.style;
   for(const k of['bg','ink','soft','pop','card','fur','fur2','lf','grid'])T[k]?st.setProperty('--'+k,T[k]):st.removeProperty('--'+k);
   st.colorScheme=T.s||'';T.t.split(' ').forEach((c,i)=>st.setProperty('--t'+i,c));
