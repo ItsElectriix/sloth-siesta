@@ -1,0 +1,11 @@
+<!-- Added to the game by play.py, for the Google Play version only: phone bars that match the colours, and the version number. -->
+<script>
+{
+const $=i=>document.getElementById(i),D=window.Droid;
+$('ok').insertAdjacentHTML('beforebegin','<p id="ver" style="margin:18px 0 0">Version @VERSION@</p>');
+const bars=()=>{const c=getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);D?.bar(255<<24|c[0]<<16|c[1]<<8|c[2],c[0]+c[1]+c[2]>380)};
+new MutationObserver(bars).observe(document.documentElement,{attributes:true,attributeFilter:['style']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',bars);
+bars();
+}
+</script>
