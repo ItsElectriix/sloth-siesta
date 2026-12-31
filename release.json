@@ -1,12 +1,17 @@
 {
-  "tag": "v1.3",
-  "title": "Sloth Siesta 1.3",
+  "tag": "v1.4",
+  "title": "Sloth Siesta 1.4",
   "alpha": false,
   "notes": [
-    "New puzzle screen layout with a bigger board",
-    "Your level and lives are now at the top, with the three rules under them",
-    "Round Undo, Clear and Hint buttons, with a badge showing how many hints you have left",
-    "Fits better on small phones",
+    "Level streaks: finish new levels in a row to build one. Running out of lives or restarting a level ends it",
+    "3 undos per level, and Restart is now in Settings",
+    "Hints fill themselves in and light up, with the reason why",
+    "Sloth power-up: places a sloth and tells you why it goes there",
+    "Daily streaks that earn you hints, with bigger rewards for longer streaks",
+    "Choose every colour yourself, with light and dark modes",
+    "Move your save to another device with a code",
+    "A row of little sloths shows how many are left",
+    "Smoother swiping, bolder leaves and a cleaner board",
     "Already have the app? Update inside it, or install this over it. Don't uninstall first, or your levels will be wiped"
   ]
 }

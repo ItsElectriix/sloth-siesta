@@ -1,7 +1,7 @@
 {
   "code": 3,
-  "game": 12,
-  "loud": 11,
-  "name": "1.3.10",
-  "notes": "Hints now fill themselves in and light up so you can't miss them. New Sloth power-up: it places a sloth and tells you why. Settings has an X to close it."
+  "game": 13,
+  "loud": 13,
+  "name": "1.4",
+  "notes": "Level streaks: finish new levels in a row, but run out of lives or restart and it ends. You now get 3 undos per level, and Restart has moved to Settings."
 }
