@@ -1,7 +1,7 @@
 {
   "code": 3,
-  "game": 9,
-  "loud": 9,
-  "name": "1.3.7",
-  "notes": "Swiping leaves no longer skips squares, however fast you go, and the board runs much smoother."
+  "game": 10,
+  "loud": 10,
+  "name": "1.3.8",
+  "notes": "Move your save to another device with a code. You'll find it in Settings, under Your save."
 }

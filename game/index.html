@@ -108,8 +108,8 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 <dialog id="set" aria-label="Settings"><h2>Mode</h2><div class="seg" role="group" aria-label="Mode"><button id="m-light">Light</button><button id="m-dark">Dark</button><button id="m-auto">Auto</button></div>
 <h2>Your colours</h2><p id="cn"></p><div id="parts"></div><div id="tiles"></div>
 <div id="mix" hidden><h3 id="mt"></h3><label>Colour<input type="range" id="x-h" min="0" max="359"></label><label>Strength<input type="range" id="x-s" min="0" max="100"></label><label>Brightness<input type="range" id="x-l" min="4" max="97"></label></div>
-<p id="alike" role="status" hidden>Some board colours look nearly the same, which makes puzzles harder to read.</p><button id="plain">Reset these colours</button><h2>How to play</h2>
-<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>Clear empties the board. Restart also gives back your lives and resets the timer.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li><li>Solve a puzzle every day to build a streak. Longer streaks earn more hints.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
+<p id="alike" role="status" hidden>Some board colours look nearly the same, which makes puzzles harder to read.</p><button id="plain">Reset these colours</button><h2>Your save</h2><button id="mv">Move to another device</button><h2>How to play</h2>
+<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>Clear empties the board. Restart also gives back your lives and resets the timer.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li><li>To play on another device, use Move to another device in Settings.</li><li>Solve a puzzle every day to build a streak. Longer streaks earn more hints.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
 </main>
 
 <style>
@@ -141,6 +141,20 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 #win #prize{margin:-8px 0 18px;padding:10px 12px;border-radius:16px;background:var(--bg);color:var(--ink)}#prize.big{background:var(--fur)!important;color:var(--furi)!important;font-weight:700}
 </style>
 <dialog id="days" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp"></p><ul id="dl"></ul><button id="dk" class="hot">Done</button></dialog>
+<style>
+#mv{width:100%;margin-bottom:20px}
+#move{width:min(350px,100% - 24px);max-height:calc(100dvh - 32px);border:0;border-radius:28px;padding:20px 18px 14px;background:var(--bg);color:var(--ink)}#move::backdrop{background:#150b18a6}
+#move h2{margin:0 0 4px}#move p{margin:0 0 10px;font-size:15px;color:var(--soft)}#move textarea{display:block;width:100%;height:84px;resize:none;border:0;border-radius:16px;padding:12px;background:var(--card);color:var(--ink);font:500 16px/1.35 Outfit,system-ui,sans-serif;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#move button{width:100%;margin-top:8px}#copy{margin-bottom:24px}#found{margin-top:12px;padding:14px;border-radius:18px;background:var(--card)}#found p{color:var(--ink);margin:0}#bad{margin:10px 0 0!important;color:var(--ink)!important}#move #no,#move #md{background:none;color:var(--soft)}
+</style>
+<dialog id="move" aria-label="Move to another device">
+<h2>From this device</h2><p>This code holds your levels, times, hints, streak and colours. Copy it and send it to yourself.</p>
+<textarea id="code" readonly aria-label="Your save code"></textarea><button id="copy" class="hot">Copy code</button>
+<h2>To this device</h2><p>Paste a code from your other device.</p>
+<textarea id="paste" aria-label="Paste a save code" placeholder="SLOTH1:" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><button id="look">Check code</button>
+<p id="bad" role="status" hidden></p>
+<div id="found" hidden><p id="fs"></p><button id="take" class="hot">Replace my save</button><button id="no">Cancel</button></div>
+<button id="md">Close</button></dialog>
 <dialog id="win" aria-labelledby="cheer"><div id="fall" aria-hidden="true"></div><svg aria-hidden="true"><use href="#nap"/></svg><h2 id="cheer">Well done!</h2><p id="result"></p><p id="prize" hidden></p><button id="onward" class="hot">Next level</button><div class="row"><button id="stay">See board</button><button id="leave">Home</button></div></dialog>
 
 <script>
@@ -347,6 +361,52 @@ let calmT;
 const calm=()=>{clearTimeout(calmT);$('again').classList.remove('hot');$('al').textContent='Restart'};
 $('again').onclick=()=>{if(!$('again').classList.contains('hot')){$('again').classList.add('hot');$('al').textContent='Sure?';calmT=setTimeout(calm,3000);return}
   calm();S.lives=0;load(S.id);note=`Fresh start! You have ${LIVES} lives again.`;draw()};
+// Save codes: the whole save packed into bytes, a 4-byte check, then plain base64. Nothing is sent anywhere.
+const MODES=['light','dark','auto'],CK=Object.keys(BASE.light);
+const check4=b=>{let h=2166136261;for(const v of b)h=Math.imul(h^v,16777619);return[h>>>24,h>>>16&255,h>>>8&255,h&255]};
+const boardSize=id=>id[0]==='d'?8:sizeOf(+id);
+function toCode(){const o=[],n=v=>{v=Math.max(0,Math.min(2e9,Math.floor(+v||0)));while(v>127){o.push(v%128+128);v=Math.floor(v/128)}o.push(v)};
+  const id=k=>{n(k[0]==='d'?1:0);n(k[0]==='d'?k.slice(1):k)};
+  const run1=S.top-1;n(run1);for(let l=1;l<=run1;l++)n(S.done[l]);
+  const more=Object.keys(S.done).filter(k=>k[0]==='d'||+k>run1);n(more.length);more.forEach(k=>{id(k);n(S.done[k])});
+  n(S.last);n(S.hints);n(S.streak.n);n(S.streak.last);n(S.streak.best);n(MODES.indexOf(S.mode));
+  for(const m of['light','dark']){const c=S.cols[m],ks=CK.filter(k=>c[k]);n(ks.length);ks.forEach(k=>{n(CK.indexOf(k));o.push(...rgb(c[k]))})}
+  const part={...S.part};if(!S.over&&(S.lives<LIVES||/[12]/.test(S.cells)))part[S.id]={c:S.cells,s:S.secs,l:S.lives};
+  const ps=Object.entries(part);n(ps.length);
+  for(const [k,q] of ps){id(k);n(q.s);n(q.l??LIVES);for(let i=0;i<q.c.length;i+=5)o.push(parseInt(q.c.slice(i,i+5).padEnd(5,'0'),3))}
+  return'SLOTH1:'+btoa(String.fromCharCode(...o,...check4(o))).replace(/=+$/,'')+';'}
+// Reads a code back, or returns null if any of it is missing or mistyped
+function fromCode(t){try{
+  const m=t.replace(/\s+/g,'').match(/SLOTH1:([A-Za-z0-9+/]+)/i);if(!m)return null;
+  const all=[...atob(m[1])].map(c=>c.charCodeAt(0)),b=all.slice(0,-4);if(all.length<8||check4(b).join()!==all.slice(-4).join())return null;
+  let p=0;const by=()=>{if(p>=b.length)throw 0;return b[p++]},n=()=>{let v=0,k=1,x;do{x=by();v+=(x&127)*k;k*=128}while(x>127);return v},id=()=>(n()?'d':'')+n();
+  const d={done:{},part:{},cols:{light:{},dark:{}}};
+  const run1=n();for(let l=1;l<=run1;l++)d.done[l]=n();
+  for(let k=n();k>0;k--){const i=id();d.done[i]=n()}
+  d.last=Math.max(1,n());d.hints=n();d.streak={n:n(),last:n(),best:n()};d.mode=MODES[n()]||'auto';
+  for(const m of['light','dark'])for(let k=n();k>0;k--){const c=CK[n()],v=hex([by(),by(),by()]);if(c)d.cols[m][c]=v}
+  for(let k=n();k>0;k--){const i=id(),q={s:n(),l:n(),c:''},z=boardSize(i)**2;while(q.c.length<z)q.c+=by().toString(3).padStart(5,'0');q.c=q.c.slice(0,z);q.l=Math.min(LIVES,Math.max(1,q.l));d.part[i]=q}
+  return p===b.length?d:null}catch(e){return null}}
+let found=null;
+const levelOf=done=>{let l=1;while(done[l]!==undefined)l++;return l};
+const sum=(done,hints,st)=>`level ${levelOf(done)}, ${many(hints,'hint')} and ${st?'a streak of '+many(st,'day'):'no streak'}`;
+const lookAgain=()=>{found=null;$('found').hidden=$('bad').hidden=true;$('look').hidden=false};
+$('mv').onclick=()=>{save();$('code').value=toCode();$('copy').textContent='Copy code';$('paste').value='';lookAgain();$('move').showModal();$('move').scrollTop=0;$('copy').focus({preventScroll:true})};
+$('copy').onclick=async()=>{const c=$('code');c.focus({preventScroll:true});c.setSelectionRange(0,c.value.length);c.scrollTop=0;let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){}
+  if(!ok)try{await navigator.clipboard.writeText(c.value);ok=true}catch(e){}
+  $('copy').textContent=ok?'Copied!':'Hold the code above to copy it'};
+$('paste').oninput=lookAgain;
+$('look').onclick=()=>{lookAgain();found=fromCode($('paste').value);
+  if(!found){$('bad').hidden=false;$('bad').textContent=$('paste').value.trim()?'That code isn’t complete. Copy all of it, from SLOTH1 to the end, and try again.':'Paste a code first.';return}
+  const st=found.streak,alive=st.last>=dayNo()-1?st.n:0;
+  $('fs').textContent=`Found a save with ${sum(found.done,found.hints,alive)}. It will replace the one on this device, which has ${sum(S.done,S.hints,run())}. You can’t undo this.`;
+  $('look').hidden=true;$('found').hidden=false;$('found').scrollIntoView({block:'nearest'});$('no').focus({preventScroll:true})};
+$('no').onclick=lookAgain;$('md').onclick=()=>$('move').close();
+$('take').onclick=()=>{if(!found)return;const d=found;found=null;Object.assign(S,d);S.top=reached();S.last=Math.min(S.last,S.top);S.over=true;S.id='1';
+  // Loading a level would drop its own half-finished board first, so put that back afterwards
+  const keep={...d.part};load(resume());S.part={...keep};if(S.part[S.id]){S.over=true;const q=S.part[S.id];S.cells=q.c;S.secs=q.s;S.lives=q.l;S.over=false;delete S.part[S.id];load(S.id,true)}
+  paint();draw();save();$('move').close();$('set').close();if(inPlay())goHome();else view()};
 $('undo').onclick=()=>{if(hist.length&&!S.over){S.cells=hist.pop();tip=null;draw();save()}};
 $('clear').onclick=()=>{if(S.over){load(S.id);return}mark();S.cells='0'.repeat(P.n*P.n);note='Cleared. Undo brings it back.';draw();save()};
 // Starting over asks three times. The buttons swap places and pause for a moment, so quick taps can't run through it.
