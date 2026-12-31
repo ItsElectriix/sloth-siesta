@@ -1,7 +1,7 @@
 {
   "code": 3,
-  "game": 8,
-  "loud": 8,
-  "name": "1.3.6",
-  "notes": "Make the game your own: pick every colour yourself in Settings, and switch between light and dark mode. The white lines are thinner too."
+  "game": 9,
+  "loud": 9,
+  "name": "1.3.7",
+  "notes": "Swiping leaves no longer skips squares, however fast you go, and the board runs much smoother."
 }

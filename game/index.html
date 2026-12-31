@@ -210,7 +210,7 @@ const isDay=()=>S.id[0]==='d';
 const sloths=()=>[...S.cells].flatMap((v,i)=>v==='2'?[i]:[]);
 
 const LIVES=3;let bad=null,badT,last=null;
-function load(id,keep){clearTimeout(popT);clearTimeout(badT);bad=null;last=null;if($('win').open)$('win').close();
+function load(id,keep){clearTimeout(popT);clearTimeout(badT);bad=null;last=null;drag=null;if($('win').open)$('win').close();
   if(!keep){if(!S.over&&S.lives>0&&(S.lives<LIVES||/[12]/.test(S.cells)))S.part[S.id]={c:S.cells,s:S.secs,l:S.lives};else delete S.part[S.id]}
   S.id=String(id)[0]==='d'?String(id):String(Math.min(+id,S.top));if(!isDay())S.last=+S.id;P=isDay()?make(+S.id.slice(1),8):make(+S.id,sizeOf(+S.id));units=unitsOf(P.n,P.g);
   if(!keep||S.cells.length!==P.n*P.n||S.lives<1){S.cells='0'.repeat(P.n*P.n);S.secs=0;S.over=false;S.lives=LIVES;const q=S.part[S.id];if(q&&q.c.length===S.cells.length){S.cells=q.c;S.secs=q.s;S.lives=q.l??LIVES}}
@@ -265,20 +265,22 @@ function cheer(old){const t=clock(S.secs);
   $('onward').textContent=isDay()?'Play level '+resume():'Next level';
   $('fall').innerHTML=[...Array(18).keys()].map(i=>`<i style="left:${i*37%96}%;background:var(--t${i%9});animation-delay:${i*.09}s"></i>`).join('');
   if(!$('win').open)$('win').showModal()}
-function draw(){const {n,g}=P,z=sloths();
-  [...board.children].forEach((e,i)=>{const v=S.cells[i];
-    const k=i===bad?'up':v==='2'?'nap':v==='1'?'leaf':'';
-    if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=k==='up'||k==='nap'?`<svg class="s"><use href="#${k}"/></svg>`:k?`<svg class="l"><use href="#lf"/></svg>`:''}
-    e.classList.toggle('bad',i===bad);e.classList.toggle('tip',!!tip&&tip.cells.includes(i));
-    e.setAttribute('aria-label',`Row ${(i/n|0)+1}, column ${i%n+1}, ${treeName(g[i])}, ${{up:'sloth, awake',nap:'sloth',leaf:'leaf','':'empty'}[k]}`)});
+// One square: only touched when what it shows has changed, so swiping stays quick
+function cell(i){const e=board.children[i],v=S.cells[i],n=P.n,k=i===bad?'up':v==='2'?'nap':v==='1'?'leaf':'';
+  if(e.dataset.k===k)return;e.dataset.k=k;e.innerHTML=k==='up'||k==='nap'?`<svg class="s"><use href="#${k}"/></svg>`:k?'<svg class="l"><use href="#lf"/></svg>':'';
+  e.setAttribute('aria-label',`Row ${(i/n|0)+1}, column ${i%n+1}, ${trees[P.g[i]]}, ${{up:'sloth, awake',nap:'sloth',leaf:'leaf','':'empty'}[k]}`)}
+let trees=[];
+const put=(id,html)=>{const e=$(id);if(e.was!==html){e.was=html;e.innerHTML=html}};
+function draw(){const {n,g}=P,z=sloths(),names=[...Array(n).keys()].map(treeName),fresh=names.join()!==trees.join();trees=names;
+  [...board.children].forEach((e,i)=>{if(fresh)delete e.dataset.k;cell(i);e.classList.toggle('bad',i===bad);e.classList.toggle('tip',!!tip&&tip.cells.includes(i))});
   if(!S.over&&z.length===n){S.over=true;const old=S.done[S.id];S.done[S.id]=Math.min(old??1e9,S.secs);tip=null;S.top=reached();won=!isDay()&&old===undefined&&solved()%EVERY===0;if(won)S.hints++;countDay();popT=setTimeout(cheer,100,old);save()}
   board.classList.toggle('won',S.over);
   $('name').textContent=isDay()?'Today’s puzzle':'Level '+S.id;const togo=n-z.length,home=new Set(z.map(i=>g[i])),words=`${togo} ${togo===1?'sloth':'sloths'} left`;$('count').textContent=words;
   // One little sloth per tree, in its colour, ticked off once that tree has its sloth.
-  $('left').setAttribute('aria-label',words);$('left').innerHTML=[...Array(n).keys()].map(t=>`<span class="${home.has(t)?'in':''}"><svg style="fill:var(--t${t})"><use href="#shape"/></svg>${home.has(t)?'<svg class="tick" viewBox="0 0 24 24"><path d="M7 14l4 4 7-8"/></svg>':''}</span>`).join('');$('time').textContent=clock(S.secs);
+  $('left').setAttribute('aria-label',words);put('left',[...Array(n).keys()].map(t=>`<span class="${home.has(t)?'in':''}"><svg style="fill:var(--t${t})"><use href="#shape"/></svg>${home.has(t)?'<svg class="tick" viewBox="0 0 24 24"><path d="M7 14l4 4 7-8"/></svg>':''}</span>`).join(''));$('time').textContent=clock(S.secs);
   $('say').textContent=S.over?`Everyone’s asleep! Solved in ${clock(S.secs)}.`:tip?tip.text:note?note:'Tap for a leaf, double-tap for a sloth.';
   $('undo').disabled=!hist.length||S.over||bad!==null;$('clear').disabled=$('hint').disabled=$('again').disabled=bad!==null;
-  $('lives').setAttribute('aria-label',`${S.lives} of ${LIVES} lives left`);$('lives').innerHTML=[1,2,3].map(k=>`<svg class="${k>S.lives?'gone':''}"><use href="#moon"/></svg>`).join('');
+  $('lives').setAttribute('aria-label',`${S.lives} of ${LIVES} lives left`);put('lives',[1,2,3].map(k=>`<svg class="${k>S.lives?'gone':''}"><use href="#moon"/></svg>`).join(''));
   $('hl').textContent=S.over?'Next':tip?'Do it':'Hint';$('hb').textContent=S.hints;$('hb').hidden=S.over||!!tip;$('hint').setAttribute('aria-label',S.over?'Next level':tip?'Do it':`Hint, ${S.hints} left`);$('hint').classList.toggle('hot',S.over||!!tip)}
 const set=(i,v)=>{S.cells=S.cells.slice(0,i)+v+S.cells.slice(i+1)};
 const mark=()=>{hist.push(S.cells);if(hist.length>300)hist.shift();tip=null;note=''};
@@ -291,14 +293,20 @@ function oops(i){bad=i;tip=null;S.lives--;note=S.lives?`Not there! ${S.lives} ${
   badT=setTimeout(()=>{bad=null;draw();if(S.lives<1&&!$('lost').open)$('lost').showModal()},750)}
 
 // A tap cycles a square; a drag lays (or lifts) leaves.
+// Phones report a fast finger only every so often, so the squares between two reports are filled in along the line.
 let drag=null;
-const at=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.c');return c?+c.dataset.i:-1};
-board.addEventListener('pointerdown',e=>{const i=at(e);if(i<0||S.over||bad!==null||e.button)return;drag={i,on:false};try{board.setPointerCapture(e.pointerId)}catch(x){}});
-board.addEventListener('pointermove',e=>{if(!drag)return;const i=at(e);if(i<0||(i===drag.i&&!drag.on))return;
-  const lay=j=>{if(S.cells[j]!=='2')set(j,drag.v)};
-  if(!drag.on){mark();drag.on=true;drag.v=S.cells[drag.i]==='1'?'0':'1';lay(drag.i)}lay(i);draw()});
-board.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(d.on)save();else tap(d.i)});
-board.addEventListener('pointercancel',()=>{drag=null});
+const at=(x,y)=>{const b=drag.box,n=P.n,c=Math.floor((x-b.left)/b.width*n),q=Math.floor((y-b.top)/b.height*n);return c<0||q<0||c>=n||q>=n?-1:q*n+c};
+const lay=i=>{if(i>=0&&S.cells[i]!=='2'&&S.cells[i]!==drag.v){set(i,drag.v);cell(i)}};
+function swipe(x,y){const d=drag;
+  if(!d.on){if(at(x,y)===d.i||Math.hypot(x-d.x,y-d.y)<8)return;mark();last=null;d.on=true;d.v=S.cells[d.i]==='1'?'0':'1';draw();lay(d.i)}
+  const steps=Math.ceil(Math.hypot(x-d.x,y-d.y)/(d.box.width/P.n/6))||1;
+  for(let k=1;k<=steps;k++)lay(at(d.x+(x-d.x)*k/steps,d.y+(y-d.y)*k/steps));
+  d.x=x;d.y=y}
+const endSwipe=()=>{const d=drag;drag=null;if(d.on){draw();save()}return d};
+board.addEventListener('pointerdown',e=>{if(drag||S.over||bad!==null||e.button)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,box:board.getBoundingClientRect()};drag.i=at(e.clientX,e.clientY);if(drag.i<0){drag=null;return}try{board.setPointerCapture(e.pointerId)}catch(x){}});
+board.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;const all=e.getCoalescedEvents?.()||[];for(const q of all.length?all:[e])swipe(q.clientX,q.clientY)});
+board.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;swipe(e.clientX,e.clientY);const d=endSwipe();if(!d.on)tap(d.i)});
+board.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)endSwipe()});
 board.addEventListener('keydown',e=>{const i=+e.target.dataset?.i,n=P.n;if(isNaN(i))return;
   if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(i);return}
   const j={ArrowUp:i-n,ArrowDown:i+n,ArrowLeft:i%n?i-1:-1,ArrowRight:i%n<n-1?i+1:-1}[e.key];
