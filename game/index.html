@@ -15,7 +15,7 @@ button.hot{background:var(--pop);color:var(--popi)}
 [hidden]{display:none!important}
 main{width:min(100% - 32px,340px);margin:auto;padding:18px 0 28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.playing main{width:min(100% - 24px,460px,max(280px,100dvh - 425px))}.playing header{margin-bottom:10px}
+.playing main{width:min(100% - 24px,460px,max(280px,100dvh - 436px))}.playing header{margin-bottom:10px}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -75,14 +75,16 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 #board{width:100%;display:grid;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
 .c{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid transparent;background-clip:padding-box;border-radius:22%;box-shadow:inset 0 0 0 .7px #fff}
 .c svg{width:86%;height:86%;pointer-events:none}.c .l{width:74%;height:74%}
-.c .s{animation:pop .22s cubic-bezier(.3,1.6,.6,1)}.c.tip::after{content:"";position:absolute;inset:0;border:3px solid var(--pop);border-radius:20%}
+.c .s{animation:pop .22s cubic-bezier(.3,1.6,.6,1)}
+.c{transition:opacity .2s}.lit .c{opacity:.32}.lit .c.zone{opacity:.8}.lit .c.tip{opacity:1;z-index:2;box-shadow:0 0 0 2px #fff,0 0 0 5px var(--pop);animation:lit 1s ease-in-out infinite}@keyframes lit{50%{transform:scale(1.1)}}
 .c.bad{box-shadow:inset 0 0 0 3px var(--pop)}.c.bad .s{animation:shake .3s 2}@keyframes shake{25%{transform:translateX(-9%) rotate(-7deg)}75%{transform:translateX(9%) rotate(7deg)}}
 .won .s{animation:snore 2.4s ease-in-out infinite}
 @keyframes pop{from{transform:scale(.5)}}@keyframes snore{50%{transform:scale(1.07,.95)}}
 #left{display:flex;justify-content:center;gap:6px;margin-bottom:8px}#left span{position:relative;width:28px;height:29px}#left svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}#left .in svg:first-child{opacity:.28}#left .tick{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-#say{min-height:44px;margin:10px 0;text-align:center;display:grid;place-items:center;font-size:15px;line-height:1.3;color:var(--soft)}
-.keys{display:flex;justify-content:space-evenly}.keys button{position:relative;background:none;padding:0;flex:0 1 84px;font-size:14px;border-radius:20px}.keys i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;background:var(--card)}.keys .ic{width:28px;height:28px}
-#hb{position:absolute;top:-3px;right:5px;min-width:26px;padding:0 7px;border-radius:13px;background:var(--pop);color:var(--popi);font-size:14px;line-height:26px}
+#say.lit{background:var(--card);color:var(--ink);font-weight:700;border-radius:16px;padding:6px 12px;box-shadow:0 0 0 2px var(--pop)}
+#say{min-height:62px;margin:10px 0;text-align:center;display:grid;place-items:center;font-size:15px;line-height:1.3;color:var(--soft)}
+.keys{display:flex;justify-content:space-evenly;width:min(100vw - 16px,460px);margin-left:50%;transform:translateX(-50%)}.keys button{position:relative;background:none;padding:0;flex:0 1 84px;font-size:14px;border-radius:20px}.keys i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 4px;border-radius:50%;background:var(--card)}.keys .ic{width:28px;height:28px}
+#hb,#pb{position:absolute;top:-4px;left:calc(50% + 9px);min-width:26px;padding:0 7px;border-radius:13px;background:var(--pop);color:var(--popi);font-size:14px;line-height:26px}
 #again.hot{background:none;color:var(--ink)}#again.hot i{background:var(--pop);color:var(--popi)}
 #hint.hot{background:none;color:var(--ink)}#hint.hot i{background:var(--pop);color:var(--popi)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:24px;background:var(--card);margin-bottom:20px}.seg button{min-height:40px;padding:0 6px;background:none}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -96,20 +98,20 @@ h1{margin:0;flex:1;font:700 21px/1.1 Outfit,system-ui,sans-serif}
 #mix input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-6px;border-radius:50%;border:4px solid #fff;background:var(--now);box-shadow:0 0 0 1.500px #0009}#mix input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:4px solid #fff;background:var(--now);box-shadow:0 0 0 1.500px #0009}
 #alike{color:var(--ink)!important;margin:10px 0 0!important}#plain{width:100%;margin:10px 0 20px;background:none;color:var(--soft)}
 #help{margin:0;padding-left:20px;font-size:15px;color:var(--soft)}li{margin:4px 0}
-#set{width:min(350px,100% - 24px);max-height:calc(100dvh - 32px);border:0;border-radius:28px;padding:18px;background:var(--bg);color:var(--ink)}#set::backdrop{background:#150b18a6}#set h2{margin:0 0 10px}#set h2+ul{margin-top:0}#ok,#reset{width:100%;margin-top:14px}#reset{background:none;color:var(--soft);margin-top:4px}
+#set{width:min(350px,100% - 24px);max-height:calc(100dvh - 32px);border:0;border-radius:28px;padding:18px;background:var(--bg);color:var(--ink)}#set::backdrop{background:#150b18a6}#set h2{margin:0 0 10px}#stop{position:sticky;top:-18px;z-index:3;display:flex;align-items:center;justify-content:space-between;margin:-18px -18px 8px;padding:12px 14px 10px 18px;background:var(--bg)}#set #stop h2{margin:0;font-size:23px}#shut{width:44px;padding:0;flex:none}#set h2+ul{margin-top:0}#ok,#reset{width:100%;margin-top:14px}#reset{background:none;color:var(--soft);margin-top:4px}
 @media(min-height:800px){.playing header{margin-bottom:18px}#lives{margin-bottom:18px}#rules{margin-bottom:20px}.keys{margin-top:20px}}
-@media(max-width:374px),(max-height:699px){#rules svg{display:none}#rules li{justify-content:center;text-align:center;padding:5px}.playing main{padding-block:10px;width:min(100% - 24px,460px,max(270px,100dvh - 358px))}.playing header{margin-bottom:6px}#lives{margin-bottom:6px;padding-block:3px}#rules{margin-bottom:8px}#left{margin-bottom:5px}#say{min-height:34px;margin-block:4px}}
+@media(max-width:374px),(max-height:699px){#rules svg{display:none}#rules li{justify-content:center;text-align:center;padding:5px}.playing main{padding-block:10px;width:min(100% - 24px,460px,max(270px,100dvh - 366px))}.playing header{margin-bottom:6px}#lives{margin-bottom:6px;padding-block:3px}#rules{margin-bottom:8px}#left{margin-bottom:5px}#say{min-height:54px;margin-block:5px;font-size:14px;line-height:1.2}.keys i{width:50px;height:50px}}
 </style>
 <div id="left" role="img"></div>
 <div id="board" role="group" aria-label="Puzzle board"></div>
 <div id="say" aria-live="polite"></div>
-<div class="keys"><button id="undo"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5.500 5.500 0 010 11h-3"/></svg></i>Undo</button><button id="clear"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/></svg></i>Clear</button><button id="again"><i><svg class="ic" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 11-2.500-5.600L19.500 9M19.500 4v5h-5"/></svg></i><span id="al">Restart</span></button><button id="hint"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 17a7 7 0 116 0v2H9zM10 22h4"/></svg></i><span id="hl">Hint</span><b id="hb"></b></button></div>
+<div class="keys"><button id="undo"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5.500 5.500 0 010 11h-3"/></svg></i>Undo</button><button id="clear"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/></svg></i>Clear</button><button id="again"><i><svg class="ic" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 11-2.500-5.600L19.500 9M19.500 4v5h-5"/></svg></i><span id="al">Restart</span></button><button id="hint"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 17a7 7 0 116 0v2H9zM10 22h4"/></svg></i><span id="hl">Hint</span><b id="hb"></b></button><button id="power"><i><svg style="width:42px;height:42px" aria-hidden="true"><use href="#nap"/></svg></i>Sloth<b id="pb"></b></button></div>
 </section>
-<dialog id="set" aria-label="Settings"><h2>Mode</h2><div class="seg" role="group" aria-label="Mode"><button id="m-light">Light</button><button id="m-dark">Dark</button><button id="m-auto">Auto</button></div>
+<dialog id="set" aria-label="Settings"><div id="stop"><h2>Settings</h2><button id="shut" aria-label="Save and close settings"><svg class="ic" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><h2>Mode</h2><div class="seg" role="group" aria-label="Mode"><button id="m-light">Light</button><button id="m-dark">Dark</button><button id="m-auto">Auto</button></div>
 <h2>Your colours</h2><p id="cn"></p><div id="parts"></div><div id="tiles"></div>
 <div id="mix" hidden><h3 id="mt"></h3><label>Colour<input type="range" id="x-h" min="0" max="359"></label><label>Strength<input type="range" id="x-s" min="0" max="100"></label><label>Brightness<input type="range" id="x-l" min="4" max="97"></label></div>
 <p id="alike" role="status" hidden>Some board colours look nearly the same, which makes puzzles harder to read.</p><button id="plain">Reset these colours</button><h2>Your save</h2><button id="mv">Move to another device</button><h2>How to play</h2>
-<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>Clear empties the board. Restart also gives back your lives and resets the timer.</li><li>You start with 5 hints and earn another for every 5 new levels you solve.</li><li>To play on another device, use Move to another device in Settings.</li><li>Solve a puzzle every day to build a streak. Longer streaks earn more hints.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
+<ul id="help"><li>Put one sloth in each coloured tree, each row and each column.</li><li>No two sloths may touch, even at a corner.</li><li>Tap once for a leaf (your own “not here” note) and again to lift it. Drag to lay several.</li><li>Double-tap to place a sloth.</li><li>You get 3 lives per level. A sloth in the wrong place wakes up and costs one.</li><li>Clear empties the board. Restart also gives back your lives and resets the timer.</li><li>You start with 5 hints and earn another for every 5 new levels you solve. A hint fills in the next step for you.</li><li>The Sloth power-up places a sloth and tells you why it goes there. You start with 3 and earn another for every 10 new levels.</li><li>To play on another device, use Move to another device in Settings.</li><li>Solve a puzzle every day to build a streak. Longer streaks earn more hints.</li></ul><button id="ok" class="hot">Done</button><button id="reset">Start over from level 1</button></dialog>
 </main>
 
 <style>
@@ -214,9 +216,9 @@ const phoneDark=matchMedia('(prefers-color-scheme:dark)');
 const mode=()=>S.mode==='auto'?(phoneDark.matches?'dark':'light'):S.mode;
 const colours=()=>({...BASE[mode()],...S.cols[mode()]});
 // A plain name for any colour, used in hints and for screen readers
-function named(h){const [H,s,l]=toHsl(h);if(l<10)return'black';if(l>95)return'white';if(s<17)return'grey';
-  if(H>=12&&H<48&&(l<48||s<48))return'brown';return[[14,'red'],[42,'orange'],[66,'yellow'],[150,'green'],[186,'teal'],[238,'blue'],[288,'purple'],[340,'pink'],[361,'red']].find(q=>H<q[0])[1]}
-let S={mode:'auto',cols:{light:{},dark:{}},id:'1',cells:'',secs:0,done:{},over:false,part:{},last:1,top:0,hints:null,lives:3,streak:{n:0,last:0,best:0}},P,units,hist=[],tip=null,note='';
+function named(h){const [H,s,l]=toHsl(h);if(l<10)return'black';if(l>95)return'white';const q=rgb(h);if(s<17||Math.max(...q)-Math.min(...q)<30)return'grey';
+  if(H>=12&&H<42&&(l<48||s<48))return'brown';return[[14,'red'],[42,'orange'],[66,'yellow'],[150,'green'],[186,'teal'],[238,'blue'],[288,'purple'],[340,'pink'],[361,'red']].find(q=>H<q[0])[1]}
+let S={mode:'auto',cols:{light:{},dark:{}},id:'1',cells:'',secs:0,done:{},over:false,part:{},last:1,top:0,hints:null,power:null,lives:3,streak:{n:0,last:0,best:0}},P,units,hist=[],tip=null,note='';
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const clock=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
@@ -253,8 +255,8 @@ function tracks(){const [h,s,l]=hsl,g=a=>`linear-gradient(90deg,${a.map(fromHsl)
   $('alike').hidden=!T9.some((a,i)=>T9.some((b,j)=>j>i&&Math.hypot(...rgb(c[a]).map((v,q)=>v-rgb(c[b])[q]))<32))}
 // The player's level is the first one they haven't solved; nothing past it is unlocked.
 const reached=()=>{let l=1;while(S.done[l]!==undefined)l++;return l};
-const FREE=5,EVERY=5,solved=()=>Object.keys(S.done).filter(k=>k[0]!=='d').length;
-let won=false,popT,prize=null;
+const FREE=5,EVERY=5,FREEP=3,EVERYP=10,solved=()=>Object.keys(S.done).filter(k=>k[0]!=='d').length;
+let won=false,wonP=false,popT,prize=null;
 // Daily streak: solving any puzzle counts the day once. Missing a whole day starts it again.
 const STEPS=[[3,1],[7,3],[14,5],[30,10],[50,15],[100,30]];
 const dayNo=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
@@ -274,7 +276,7 @@ function streak(){const n=run(),k=nextStep(n),from=Math.max(0,...STEPS.map(q=>q[
   const list=[...STEPS];if(k>100)list.splice(0,3);if(k>100)list.push([k,gift(k)]);
   $('dl').innerHTML=list.map(([a,h])=>`<li class="${a<=n?'got':a===k?'nxt':''}"><span>${a} days</span><span>${many(h,'hint')}</span></li>`).join('')+`<li><span>Every 50 days after</span><span>Even more</span></li>`}
 function cheer(old){const t=clock(S.secs);
-  $('result').textContent=`${isDay()?'Today’s puzzle':'Level '+S.id} solved in ${t}.`+(old===undefined?'':S.secs<old?' New best time!':` Your best is ${clock(old)}.`)+(won?' You earned a hint!':'');
+  $('result').textContent=`${isDay()?'Today’s puzzle':'Level '+S.id} solved in ${t}.`+(old===undefined?'':S.secs<old?' New best time!':` Your best is ${clock(old)}.`)+(wonP?' You earned a hint and a sloth power-up!':won?' You earned a hint!':'');
   $('prize').hidden=!prize;$('prize').textContent=prize?.text||'';$('prize').className=prize?.big?'big':'';
   $('onward').textContent=isDay()?'Play level '+resume():'Next level';
   $('fall').innerHTML=[...Array(18).keys()].map(i=>`<i style="left:${i*37%96}%;background:var(--t${i%9});animation-delay:${i*.09}s"></i>`).join('');
@@ -286,16 +288,16 @@ function cell(i){const e=board.children[i],v=S.cells[i],n=P.n,k=i===bad?'up':v==
 let trees=[];
 const put=(id,html)=>{const e=$(id);if(e.was!==html){e.was=html;e.innerHTML=html}};
 function draw(){const {n,g}=P,z=sloths(),names=[...Array(n).keys()].map(treeName),fresh=names.join()!==trees.join();trees=names;
-  [...board.children].forEach((e,i)=>{if(fresh)delete e.dataset.k;cell(i);e.classList.toggle('bad',i===bad);e.classList.toggle('tip',!!tip&&tip.cells.includes(i))});
-  if(!S.over&&z.length===n){S.over=true;const old=S.done[S.id];S.done[S.id]=Math.min(old??1e9,S.secs);tip=null;S.top=reached();won=!isDay()&&old===undefined&&solved()%EVERY===0;if(won)S.hints++;countDay();popT=setTimeout(cheer,100,old);save()}
-  board.classList.toggle('won',S.over);
+  [...board.children].forEach((e,i)=>{if(fresh)delete e.dataset.k;cell(i);e.classList.toggle('bad',i===bad);e.classList.toggle('tip',!!tip&&tip.cells.includes(i));e.classList.toggle('zone',!!tip?.zone?.includes(i))});
+  if(!S.over&&z.length===n){S.over=true;const old=S.done[S.id];S.done[S.id]=Math.min(old??1e9,S.secs);tip=null;S.top=reached();won=!isDay()&&old===undefined&&solved()%EVERY===0;if(won)S.hints++;wonP=won&&solved()%EVERYP===0;if(wonP)S.power++;countDay();popT=setTimeout(cheer,100,old);save()}
+  board.classList.toggle('won',S.over);board.classList.toggle('lit',!!tip);$('say').classList.toggle('lit',!!tip);
   $('name').textContent=isDay()?'Today’s puzzle':'Level '+S.id;const togo=n-z.length,home=new Set(z.map(i=>g[i])),words=`${togo} ${togo===1?'sloth':'sloths'} left`;$('count').textContent=words;
   // One little sloth per tree, in its colour, ticked off once that tree has its sloth.
   $('left').setAttribute('aria-label',words);put('left',[...Array(n).keys()].map(t=>`<span class="${home.has(t)?'in':''}"><svg style="fill:var(--t${t})"><use href="#shape"/></svg>${home.has(t)?'<svg class="tick" viewBox="0 0 24 24"><path d="M7 14l4 4 7-8"/></svg>':''}</span>`).join(''));$('time').textContent=clock(S.secs);
   $('say').textContent=S.over?`Everyone’s asleep! Solved in ${clock(S.secs)}.`:tip?tip.text:note?note:'Tap for a leaf, double-tap for a sloth.';
   $('undo').disabled=!hist.length||S.over||bad!==null;$('clear').disabled=$('hint').disabled=$('again').disabled=bad!==null;
   $('lives').setAttribute('aria-label',`${S.lives} of ${LIVES} lives left`);put('lives',[1,2,3].map(k=>`<svg class="${k>S.lives?'gone':''}"><use href="#moon"/></svg>`).join(''));
-  $('hl').textContent=S.over?'Next':tip?'Do it':'Hint';$('hb').textContent=S.hints;$('hb').hidden=S.over||!!tip;$('hint').setAttribute('aria-label',S.over?'Next level':tip?'Do it':`Hint, ${S.hints} left`);$('hint').classList.toggle('hot',S.over||!!tip)}
+  $('hl').textContent=S.over?'Next':'Hint';$('hb').textContent=S.hints;$('pb').textContent=S.power;$('hb').hidden=S.over;$('hint').setAttribute('aria-label',S.over?'Next level':`Hint, ${S.hints} left`);$('hint').classList.toggle('hot',S.over);$('power').disabled=S.over||bad!==null;$('power').setAttribute('aria-label',`Place a sloth and say why, ${S.power} left`)}
 const set=(i,v)=>{S.cells=S.cells.slice(0,i)+v+S.cells.slice(i+1)};
 const mark=()=>{hist.push(S.cells);if(hist.length>300)hist.shift();tip=null;note=''};
 // One tap lays or lifts a leaf; a second quick tap on the same square places a sloth. A wrong sloth costs a life.
@@ -327,13 +329,27 @@ board.addEventListener('keydown',e=>{const i=+e.target.dataset?.i,n=P.n;if(isNaN
   if(j===undefined)return;e.preventDefault();const t=board.children[j];if(t){e.target.tabIndex=-1;t.tabIndex=0;t.focus()}});
 
 // "the blue tree", or its number too when two trees on this board share a name
-function treeName(t){const c=colours(),w=named(c['t'+t]);return`the ${w} tree`+([...Array(P.n).keys()].some(k=>k!==t&&named(c['t'+k])===w)?` in row ${(P.g.indexOf(t)/P.n|0)+1}`:'')}
-function findHint(){const {n,g,sol}=P,z=sloths();
-  const lost=sol.filter(i=>S.cells[i]==='1');if(lost.length)return{cells:[lost[0]],v:'0',text:'This leaf is covering a good sleeping spot.'};
-  const put=[...S.cells].map(v=>v==='2'),open=put.map((p,i)=>S.cells[i]==='0'&&!z.some(a=>clash(a,i,n,g)));
-  const s=step(n,g,units,open,put),name=u=>u.t==='row'?'row '+(u.k+1):u.t==='col'?'column '+(u.k+1):treeName(u.k);
-  if(!s){const i=sol.find(i=>!put[i]);return{cells:[i],v:'2',text:'A sloth sleeps here.'}}
-  return s.cut?{cells:s.cut,v:'1',text:`A sloth here would leave ${name(s.u)} with no free spot.`}:{cells:[s.put],v:'2',text:`This is the only spot left in ${name(s.u)}.`}}
+function treeName(t){const c=colours(),w=named(c['t'+t]);return`the ${w} tree`+([...Array(P.n).keys()].some(k=>k!==t&&named(c['t'+k])===w)?` that starts in row ${(P.g.indexOf(t)/P.n|0)+1}`:'')}
+const uname=u=>u.t==='row'?'row '+(u.k+1):u.t==='col'?'column '+(u.k+1):treeName(u.k);
+const isPut=()=>[...S.cells].map(v=>v==='2');
+function findHint(){const {n,g,sol}=P,z=sloths(),lost=sol.filter(i=>S.cells[i]==='1');
+  if(lost.length)return{cells:[lost[0]],v:'0',text:'A leaf was covering a good sleeping spot, so it’s been lifted.'};
+  const put=isPut(),s=step(n,g,units,put.map((p,i)=>S.cells[i]==='0'&&!z.some(a=>clash(a,i,n,g))),put);
+  if(!s)return drop();
+  return s.cut?{cells:s.cut,zone:s.u.c,v:'1',text:s.cut.length>1?`No sloths here. Any of them would leave ${uname(s.u)} with no free spot.`:`No sloth here. It would leave ${uname(s.u)} with no free spot.`}
+    :{cells:[s.put],zone:s.u.c,v:'2',text:`A sloth goes here. It’s the only spot left in ${uname(s.u)}.`}}
+// The sloth power-up: works the puzzle out from the placed sloths alone, up to the next sure sloth, remembering why squares were ruled out
+function drop(){const {n,g,sol}=P,z=sloths(),put=isPut(),open=put.map((p,i)=>!p&&!z.some(a=>clash(a,i,n,g))),why={};let s;
+  while((s=step(n,g,units,open,put))?.cut)s.cut.forEach(i=>{open[i]=false;why[i]=s.u});
+  if(!s)return{cells:[sol.find(i=>!put[i])],v:'2',text:'A sloth sleeps here.'};
+  const rest=s.u.c.filter(i=>i!==s.put),near=rest.some(i=>!why[i]),names=[...new Set(rest.filter(i=>why[i]).map(i=>uname(why[i])))];
+  const spoil=names.length?`leave ${names[0]} with no free spot`:'';
+  return{cells:[s.put],zone:s.u.c,v:'2',text:!rest.length?`A sloth goes here. It’s the only square in ${uname(s.u)}.`:`A sloth goes here. It’s the only spot that works in ${uname(s.u)}. The others `+(near&&spoil?`clash with a placed sloth or ${spoil}.`:near?'clash with a placed sloth.':`would ${spoil}.`)}}
+// Hints and power-ups go straight onto the board. A quick second tap is ignored, so one can't be spent by accident.
+let usedAt=-1e4;
+function use(kind,find,every,word){if(performance.now()-usedAt<700)return;
+  if(S[kind]<1){const k=every-solved()%every;tip=null;note=`No ${word} left. Solve ${many(k,'more level')} to earn one.`;draw();return}
+  usedAt=performance.now();const t=find();S[kind]--;mark();last=null;t.cells.forEach(i=>set(i,t.v));tip=t;draw();save()}
 // The level to carry on with: the last one played, or the next unsolved one after it.
 const resume=()=>{let l=S.last;while(S.done[l]!==undefined)l++;return l};
 const onward=()=>load(isDay()?resume():+S.id+1);
@@ -353,7 +369,8 @@ const goHome=()=>{location.hash='home'};
 const open=id=>{if(String(id)!==S.id)load(id);location.hash='play';view()};
 addEventListener('hashchange',view);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!inPlay())home()});
-$('hint').onclick=()=>{if(S.over)return onward();if(tip){const t=tip;mark();t.cells.forEach(i=>set(i,t.v));save()}else if(S.hints>0){S.hints--;note='';tip=findHint();save()}else{const k=EVERY-solved()%EVERY;note=`No hints left. Solve ${k} more ${k===1?'level':'levels'} to earn one.`}draw()};
+$('hint').onclick=()=>S.over?onward():use('hints',findHint,EVERY,'hints');
+$('power').onclick=()=>{if(!S.over)use('power',drop,EVERYP,'sloth power-ups')};
 $('retry').onclick=()=>$('lost').close();$('quit').onclick=()=>{$('lost').close();goHome()};$('lost').onclose=()=>{if(S.lives<1)load(S.id)};
 $('onward').onclick=()=>{onward();scrollTo({top:0})};$('stay').onclick=()=>$('win').close();
 // Restart gives back all lives, the board and the timer. The first tap only asks, so a stray one can't wipe a puzzle.
@@ -374,6 +391,7 @@ function toCode(){const o=[],n=v=>{v=Math.max(0,Math.min(2e9,Math.floor(+v||0)))
   const part={...S.part};if(!S.over&&(S.lives<LIVES||/[12]/.test(S.cells)))part[S.id]={c:S.cells,s:S.secs,l:S.lives};
   const ps=Object.entries(part);n(ps.length);
   for(const [k,q] of ps){id(k);n(q.s);n(q.l??LIVES);for(let i=0;i<q.c.length;i+=5)o.push(parseInt(q.c.slice(i,i+5).padEnd(5,'0'),3))}
+  n(S.power);
   return'SLOTH1:'+btoa(String.fromCharCode(...o,...check4(o))).replace(/=+$/,'')+';'}
 // Reads a code back, or returns null if any of it is missing or mistyped
 function fromCode(t){try{
@@ -386,6 +404,7 @@ function fromCode(t){try{
   d.last=Math.max(1,n());d.hints=n();d.streak={n:n(),last:n(),best:n()};d.mode=MODES[n()]||'auto';
   for(const m of['light','dark'])for(let k=n();k>0;k--){const c=CK[n()],v=hex([by(),by(),by()]);if(c)d.cols[m][c]=v}
   for(let k=n();k>0;k--){const i=id(),q={s:n(),l:n(),c:''},z=boardSize(i)**2;while(q.c.length<z)q.c+=by().toString(3).padStart(5,'0');q.c=q.c.slice(0,z);q.l=Math.min(LIVES,Math.max(1,q.l));d.part[i]=q}
+  d.power=p<b.length?n():FREEP+Math.floor((levelOf(d.done)-1)/EVERYP);
   return p===b.length?d:null}catch(e){return null}}
 let found=null;
 const levelOf=done=>{let l=1;while(done[l]!==undefined)l++;return l};
@@ -410,14 +429,14 @@ $('take').onclick=()=>{if(!found)return;const d=found;found=null;Object.assign(S
 $('undo').onclick=()=>{if(hist.length&&!S.over){S.cells=hist.pop();tip=null;draw();save()}};
 $('clear').onclick=()=>{if(S.over){load(S.id);return}mark();S.cells='0'.repeat(P.n*P.n);note='Cleared. Undo brings it back.';draw();save()};
 // Starting over asks three times. The buttons swap places and pause for a moment, so quick taps can't run through it.
-const ASK=[['Start over?','Are you sure you want to go back to level 1?','Yes, start over'],['Are you double sure?','Your solved levels and best times will be wiped, and you’ll go back to 5 hints.','Yes, I’m double sure'],['Are you triple sure?','This is the last check. You can’t get them back.','Yes, wipe my levels']];
+const ASK=[['Start over?','Are you sure you want to go back to level 1?','Yes, start over'],['Are you double sure?','Your solved levels and best times will be wiped, and you’ll go back to 5 hints and 3 sloth power-ups.','Yes, I’m double sure'],['Are you triple sure?','This is the last check. You can’t get them back.','Yes, wipe my levels']];
 let check=0,hold;
 function sure(n){check=n;const[h,p,y]=ASK[n];$('sh').textContent=h;$('sp').textContent=p;$('sy').textContent=y;$('sn').textContent=`Check ${n+1} of 3`;$('sb').className=n===1?'flip':'';
   $('sy').disabled=true;clearTimeout(hold);hold=setTimeout(()=>$('sy').disabled=false,700);if(!$('sure').open)$('sure').showModal();$('sx').focus({preventScroll:true})}
 $('reset').onclick=()=>sure(0);$('sx').onclick=()=>$('sure').close();$('sure').onclose=()=>clearTimeout(hold);
 $('sy').onclick=()=>{if(check<2)return sure(check+1);
-  S.done=Object.fromEntries(Object.entries(S.done).filter(([k])=>k[0]==='d'));S.part={};S.top=1;S.hints=FREE;S.over=true;load(1);$('sure').close();$('set').close();if(inPlay())goHome();else view()};
-$('gear').onclick=()=>{pick=null;looks();$('set').showModal();$('set').scrollTop=0};$('ok').onclick=()=>$('set').close();
+  S.done=Object.fromEntries(Object.entries(S.done).filter(([k])=>k[0]==='d'));S.part={};S.top=1;S.hints=FREE;S.power=FREEP;S.over=true;load(1);$('sure').close();$('set').close();if(inPlay())goHome();else view()};
+$('gear').onclick=()=>{pick=null;looks();$('set').showModal();$('set').scrollTop=0};$('ok').onclick=$('shut').onclick=()=>$('set').close();$('set').onclose=()=>{save();draw()};
 $('set').onclick=e=>{if(e.target===$('set'))$('set').close()};
 for(const m of['light','dark','auto'])$('m-'+m).onclick=()=>{S.mode=m;paint();looks();save()};
 $('parts').onclick=$('tiles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;pick=pick===k?null:k;looks();document.querySelector(`#set [data-k="${k}"]`).focus({preventScroll:true});if(pick)$('mix').scrollIntoView({block:'nearest'})};
@@ -437,7 +456,7 @@ const start=d=>{let o=d&&d.cells!==undefined?d:null;if(!o)try{o=JSON.parse(local
   if(S.theme){if(OLD[S.theme]){S.mode='light';S.cols.light={...OLD[S.theme]}}else if(S.theme==='Midnight')S.mode='dark';delete S.theme}
   if(!['light','dark','auto'].includes(S.mode))S.mode='auto';
   S.cols={light:{},dark:{},...S.cols};for(const m of['light','dark'])S.cols[m]=Object.fromEntries(Object.entries(S.cols[m]||{}).filter(([k,v])=>k in BASE.light&&/^#[0-9a-f]{6}$/.test(v)));
-if(!Number.isInteger(S.hints))S.hints=FREE+Math.floor(solved()/EVERY);S.top=reached();S.last=Math.min(S.last,S.top);
+if(!Number.isInteger(S.hints))S.hints=FREE+Math.floor(solved()/EVERY);if(!Number.isInteger(S.power))S.power=FREEP+Math.floor(solved()/EVERYP);S.top=reached();S.last=Math.min(S.last,S.top);
   paint();load(S.id,isDay()||+S.id<=S.top);view()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data);

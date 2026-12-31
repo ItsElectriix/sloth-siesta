@@ -1,7 +1,7 @@
 {
   "code": 3,
-  "game": 10,
-  "loud": 10,
-  "name": "1.3.8",
-  "notes": "Move your save to another device with a code. You'll find it in Settings, under Your save."
+  "game": 11,
+  "loud": 11,
+  "name": "1.3.9",
+  "notes": "Hints now fill themselves in and light up so you can't miss them. New Sloth power-up: it places a sloth and tells you why. Settings has an X to close it."
 }
